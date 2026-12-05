@@ -84,16 +84,29 @@ get("show-mission").addEventListener("click", () => {
 const prepClock = get("prep-clock");
 const fate = get("fate");
 const thunder = get("thunder");
+let fateFallback;
+function startFateScene() {
+  clearTimeout(fateFallback);
+  if (fate.open) fate.classList.add("casting");
+}
+thunder.addEventListener("playing", startFateScene);
 get("fate-trigger").addEventListener("click", () => {
+  fate.classList.remove("casting");
   fate.showModal();
   cardChime.pause();
   doorSpell.pause();
   thunder.currentTime = 0;
-  // The scene remains usable when the browser or device silences audio.
-  thunder.play().catch(() => {});
+  // Start the visual sequence even if the sound is unavailable.
+  fateFallback = setTimeout(startFateScene, 400);
+  thunder.play().catch(error => {
+    if (error.name !== "AbortError") startFateScene();
+  });
 });
 fate.addEventListener("close", () => {
-  if (!fate.open) thunder.pause();
+  if (fate.open) return;
+  clearTimeout(fateFallback);
+  thunder.pause();
+  fate.classList.remove("casting");
 });
 
 document.querySelectorAll(".prep-launch").forEach(button => {

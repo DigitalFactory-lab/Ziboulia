@@ -8,7 +8,7 @@ const story = [
     "start": 9.12
   },
   {
-    "text": "Il avait un flocon de neige de 1997, un entonnoir pour taupes voyageuses, et même une confiture de silence que certains trouvaient trop bruyante.",
+    "text": "Il avait un flocon de neige de 1987, un entonnoir pour taupes voyageuses, et même une confiture de silence que certains trouvaient trop bruyante.",
     "start": 16.22
   },
   {

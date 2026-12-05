@@ -684,14 +684,16 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
 }
 #leave-fate .fate-engraving {
   position: relative;
-  width: min(100.8%, 82.8rem, 160.2vh);
+  width: min(112%, 92rem, 178vh);
   grid-area: 1 / 1;
-  mask-image: radial-gradient(ellipse 50% 50% at center, black 81%, transparent 100%);
+  mask-image: radial-gradient(ellipse 53% 54% at center, black 77%, transparent 92%);
 }
-.fate-engraving img {
+#leave-fate .fate-engraving img {
   display: block;
   width: 100%;
   height: auto;
+  max-height: none;
+  background: transparent;
 }
 #leave-fate:focus-visible {
   outline: 1px solid #806346;
@@ -729,7 +731,7 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
     background: url("assets/coup-du-sort.webp") center / 100% 100% no-repeat;
     filter: sepia(.7) saturate(1.7) brightness(1.6);
     mix-blend-mode: screen;
-    mask-image: linear-gradient(110deg, transparent 44%, black 50%, transparent 56%);
+    mask-image: linear-gradient(110deg, transparent 46%, black 50%, transparent 54%);
     mask-size: 300% 100%;
     mask-repeat: no-repeat;
     animation: fate-glint .42s 1.12s ease-in-out both;
@@ -744,7 +746,7 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
   }
   @keyframes fate-glint {
     from { opacity: 0; mask-position: 100% center; }
-    30%, 70% { opacity: .8; }
+    30%, 70% { opacity: .55; }
     to { opacity: 0; mask-position: 0% center; }
   }
   @keyframes fate-blackout {
@@ -753,7 +755,7 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
     to { --fate-ink: 110%; opacity: 1; }
   }
   @keyframes fate-inscription {
-    from { opacity: 0; filter: blur(12px); transform: scale(1.035); }
-    to { opacity: 1; filter: blur(0); transform: scale(1); }
+    from { opacity: 0; filter: blur(9px); }
+    to { opacity: 1; filter: blur(0); }
   }
 }

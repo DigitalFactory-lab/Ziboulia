@@ -657,9 +657,10 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
   border: 0;
   border-radius: 0;
   overflow: hidden;
-  background: #020303;
+  background: transparent;
+  box-shadow: none;
 }
-#fate::backdrop { background: #020303; }
+#fate::backdrop { background: transparent; }
 #fate form { height: 100%; }
 #leave-fate {
   all: unset;
@@ -672,46 +673,80 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
   overflow: hidden;
   touch-action: manipulation;
   cursor: default;
-  background: radial-gradient(ellipse at 50% 70%, #101313 0%, #060808 43%, #020303 78%);
 }
-#leave-fate:focus-visible { outline: 1px solid #6c6251; outline-offset: -5px; }
 #leave-fate::before, #leave-fate::after {
   content: "";
   position: absolute;
   pointer-events: none;
   z-index: -1;
-  inset: -10% -15% -8%;
-  background: url("assets/fumee-du-sort.webp") 50% 82% / cover no-repeat;
-  mix-blend-mode: screen;
+}
+#leave-fate::before {
+  inset: 0;
+  background: #020101;
 }
 #leave-fate::after {
-  opacity: .43;
-  transform: scale(-1.12, -1.02);
+  width: min(94%, 56rem);
+  height: min(34vw, 17rem);
+  left: 50%;
+  top: 53%;
+  transform: translate(-50%, -40%);
+  background: radial-gradient(ellipse, #690e0ac9, #3c0608af 32%, transparent 70%);
+}
+.fate-cartouche {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(93%, 52rem, 176vh);
+  text-align: center;
+}
+.fate-cartouche img, #fate-title { grid-area: 1 / 1; }
+#fate .fate-cartouche img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  background: transparent;
+}
+.fate-cartouche::after {
+  content: "";
+  position: absolute;
+  inset: 25% 21% 20%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 64%, #910f16a6, #53080b7d 39%, transparent 70%);
 }
 #fate-title {
-  color: #e4d8c0;
-  font: 500 clamp(2.6rem, 7.8vw, 8rem)/1.12 var(--serif);
-  letter-spacing: -.035em;
-  text-shadow: 0 2px 20px #000;
+  z-index: 1;
+  white-space: nowrap;
+  color: #f3d9a1;
+  font: 600 clamp(1.65rem, min(6.7vw, 13vh), 4.35rem)/1.05 var(--serif);
+  letter-spacing: -.025em;
+  text-shadow: 0 1px 0 #493016, 0 2px 3px #100302, 0 0 .45em #a7171855;
+}
+#leave-fate:focus-visible #fate-title { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
+
+/* The mask grows over the actual market and settles to an opaque black screen. */
+@property --fate-ink {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 110%;
 }
 @media (prefers-reduced-motion: no-preference) {
   #fate[open] #leave-fate::before {
-    animation: storm-bank 11s ease-in-out -2.5s infinite alternate;
+    mask-image:
+      radial-gradient(ellipse farthest-corner at 0% 86%, #000 var(--fate-ink), transparent calc(var(--fate-ink) + 32%)),
+      radial-gradient(ellipse farthest-corner at 88% 0%, #000 calc(var(--fate-ink) - 13%), transparent calc(var(--fate-ink) + 21%)),
+      radial-gradient(ellipse farthest-corner at 110% 98%, #000 calc(var(--fate-ink) - 23%), transparent calc(var(--fate-ink) + 12%));
+    animation: fate-blackout .86s cubic-bezier(.40,.02,.66,.94) both;
   }
-  #fate[open] #leave-fate::after {
-    animation: storm-veil 14s ease-in-out -4s infinite alternate;
+  #fate[open] #leave-fate::after { animation: fate-ember .65s .57s ease-out both; }
+  #fate[open] .fate-cartouche { animation: fate-inscription .48s .72s ease-out both; }
+  @keyframes fate-blackout {
+    from { --fate-ink: -32%; opacity: 0; }
+    30% { opacity: 1; }
+    to { --fate-ink: 110%; opacity: 1; }
   }
-  #fate[open] #fate-title { animation: fate-appears .85s ease-out both; }
-  @keyframes storm-bank {
-    from { transform: translate(-3%, 3%) scale(1.02); }
-    to { transform: translate(4%, -4%) scale(1.12); }
-  }
-  @keyframes storm-veil {
-    from { transform: translate(2%, -4%) scale(-1.12, -1.02); }
-    to { transform: translate(-3%, 3%) scale(-1.04, -1.12); }
-  }
-  @keyframes fate-appears {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  @keyframes fate-ember { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fate-inscription {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: none; }
   }
 }

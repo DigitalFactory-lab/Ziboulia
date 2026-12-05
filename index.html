@@ -7,7 +7,7 @@
 <meta name="description" content="Un atelier de prise de parole au Royaume de Ziboulia.">
 <title>Marchand de l’inimaginable · Atelier Digital Factory</title>
 <link rel="stylesheet" href="style.css?v=regles">
-<link rel="stylesheet" href="game.css?v=regles-raccord">
+<link rel="stylesheet" href="game.css?v=sort-laiton">
 <script src="story.js?v=arkane" defer></script>
 <script src="app.js?v=coup-du-sort" defer></script>
 </head>
@@ -173,7 +173,10 @@
 <dialog id="fate" aria-labelledby="fate-title">
   <form method="dialog">
     <button id="leave-fate" type="submit" aria-label="Coup du sort · Revenir au marché">
-      <span id="fate-title">Coup du sort</span>
+      <span class="fate-cartouche">
+        <img src="assets/cartouche-du-sort.webp" width="1600" height="533" alt="" decoding="async">
+        <span id="fate-title">Coup du sort</span>
+      </span>
     </button>
   </form>
   <audio id="thunder" preload="auto" src="assets/tonnerre.mp3?v=521194"></audio>

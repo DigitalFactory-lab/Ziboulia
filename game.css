@@ -684,9 +684,9 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
 }
 #leave-fate .fate-engraving {
   position: relative;
-  width: min(74.667%, 61.333rem, 118.667vh);
+  width: min(100.8%, 82.8rem, 160.2vh);
   grid-area: 1 / 1;
-  mask-image: radial-gradient(ellipse 75% 85% at center, black 62%, transparent 98%);
+  mask-image: radial-gradient(ellipse 50% 50% at center, black 81%, transparent 100%);
 }
 .fate-engraving img {
   display: block;

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141b15">
+<meta name="description" content="Un atelier de prise de parole au Royaume de Ziboulia.">
+<title>Marchand de l’inimaginable · Atelier Digital Factory</title>
+<link rel="stylesheet" href="style.css?v=etoiles">
+<link rel="stylesheet" href="game.css?v=decors-atelier">
+<script src="story.js?v=arkane" defer></script>
+<script src="app.js?v=decors-atelier" defer></script>
+</head>
+<body class="at-door">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="gamebar">
+<a class="brand" href="#prologue" aria-label="Ziboulia · Retour à la boutique"><span class="arkane-coin" aria-hidden="true">Z</span>Ziboulia</a>
+<nav aria-label="Parcours du jeu">
+<a href="#atelier"><i class="glyph scroll" aria-hidden="true"></i>Règles du jeu</a>
+<a href="#marche"><i class="glyph shop" aria-hidden="true"></i>Marché</a>
+<a href="#debrief"><i class="glyph voices" aria-hidden="true"></i>Débriefing</a>
+</nav>
+</header>
+<main id="contenu">
+<section class="doorway" id="seuil" aria-label="À la porte du marchand">
+<a class="door-action" id="press-doorbell" href="#prologue" aria-label="Sonnez pour entrer dans la boutique">
+<span class="door-visual">
+<img src="assets/sonnette.webp" width="1672" height="941" alt="" fetchpriority="high">
+<span class="door-target" aria-hidden="true"></span>
+</span>
+<span class="door-dust" aria-hidden="true">
+  <i style="--x:8%; --y:56%; --delay:-1s"></i>
+  <i style="--x:13%; --y:28%; --delay:-5s"></i>
+  <i style="--x:16%; --y:78%; --delay:-3s"></i>
+  <i class="glint" style="--x:18%; --y:44%; --delay:-7s"></i>
+  <i style="--x:23%; --y:63%; --delay:-2s"></i>
+  <i style="--x:27%; --y:35%; --delay:-6s"></i>
+  <i class="glint" style="--x:30%; --y:73%; --delay:-4s"></i>
+  <i style="--x:33%; --y:49%; --delay:-1s"></i>
+  <i style="--x:35%; --y:20%; --delay:-8s"></i>
+  <i class="glint" style="--x:37%; --y:65%; --delay:-4s"></i>
+  <i style="--x:40%; --y:38%; --delay:-7s"></i>
+  <i style="--x:42%; --y:80%; --delay:-2s"></i>
+  <i style="--x:45%; --y:60%; --delay:-5s"></i>
+  <i class="glint" style="--x:47%; --y:29%; --delay:-3s"></i>
+  <i style="--x:49%; --y:73%; --delay:-7s"></i>
+  <i style="--x:52%; --y:43%; --delay:-4s"></i>
+  <i class="glint" style="--x:54%; --y:62%; --delay:-1s"></i>
+  <i style="--x:56%; --y:21%; --delay:-5s"></i>
+  <i style="--x:58%; --y:81%; --delay:-3s"></i>
+  <i class="glint" style="--x:60%; --y:35%; --delay:-8s"></i>
+  <i style="--x:62%; --y:55%; --delay:-2s"></i>
+  <i style="--x:65%; --y:70%; --delay:-6s"></i>
+  <i style="--x:68%; --y:47%; --delay:-3s"></i>
+  <i style="--x:70%; --y:26%; --delay:-7s"></i>
+  <i class="glint" style="--x:73%; --y:61%; --delay:-1s"></i>
+  <i style="--x:76%; --y:78%; --delay:-5s"></i>
+  <i style="--x:80%; --y:38%; --delay:-2s"></i>
+  <i style="--x:83%; --y:56%; --delay:-7s"></i>
+  <i class="glint" style="--x:87%; --y:29%; --delay:-3s"></i>
+  <i style="--x:89%; --y:73%; --delay:-6s"></i>
+  <i style="--x:93%; --y:49%; --delay:-4s"></i>
+</span>
+<span class="door-prompt">Sonnez pour entrer</span>
+</a>
+</section>
+<section class="hero" id="prologue" aria-label="La boutique du marchand">
+<video class="hero-video" id="merchant-video" muted playsinline loop preload="none" poster="assets/marchand.webp?v=boucle-x3" aria-hidden="true" tabindex="-1" src="assets/marchand.mp4?v=boucle-x3"></video>
+<video class="hero-video" id="rules-clip" hidden playsinline preload="none" aria-label="Le marchand avant les règles du jeu" src="assets/vers-les-regles.mp4?v=verre"></video>
+<a class="button secondary" id="skip-clip" href="#atelier" hidden>Passer aux règles</a>
+<div class="lamplight" aria-hidden="true">
+  <i style="--x:59%; --y:5%; --delay:-4s"></i>
+  <i style="--x:64%; --y:11%; --delay:-7s"></i>
+  <i class="glint" style="--x:54%; --y:17%; --delay:-5s"></i>
+  <i style="--x:48%; --y:24%; --delay:-2s"></i>
+  <i style="--x:56%; --y:31%; --delay:-9s"></i>
+  <i style="--x:68%; --y:6%; --delay:-6s"></i>
+  <i style="--x:52%; --y:38%; --delay:-7s"></i>
+  <i class="glint" style="--x:46%; --y:48%; --delay:-3s"></i>
+  <i style="--x:44%; --y:62%; --delay:-8s"></i>
+  <i style="--x:51%; --y:67%; --delay:-4s"></i>
+  <i class="glint" style="--x:55%; --y:76%; --delay:-6s"></i>
+  <i style="--x:65%; --y:82%; --delay:-2s"></i>
+  <i style="--x:73%; --y:69%; --delay:-5s"></i>
+  <i style="--x:78%; --y:58%; --delay:-8s"></i>
+  <i class="glint" style="--x:82%; --y:41%; --delay:-3s"></i>
+  <i style="--x:88%; --y:33%; --delay:-6s"></i>
+  <i style="--x:85%; --y:72%; --delay:-9s"></i>
+  <i class="glint" style="--x:76%; --y:77%; --delay:-4s"></i>
+</div>
+<div class="scene-frame" aria-hidden="true"></div>
+<div class="hero-inner">
+<div id="welcome">
+<p class="eyebrow">Le Royaume de Ziboulia</p>
+<h1 id="titre">Marchand de<br><em>l’inimaginable</em></h1>
+<p class="subtitle">Un objet impossible à vendre. Deux minutes pour convaincre.</p>
+<div class="actions"><button id="listen" class="quest-action" type="button" aria-controls="conte"><i class="glyph book" aria-hidden="true"></i>Écouter le conte</button><a class="button quest-action secondary" href="#atelier"><i class="glyph scroll" aria-hidden="true"></i>Règles du jeu</a></div>
+<audio id="door-spell" controls hidden preload="auto" src="assets/universfield-magic-spell-278824.mp3" aria-label="Son magique de la porte"></audio>
+</div>
+<section class="story" id="conte" hidden aria-labelledby="story-title">
+<h2 class="eyebrow" id="story-title" tabindex="-1">Le conte de Ziboulia</h2>
+<p id="story-caption"></p>
+<audio id="narration" controls preload="metadata" src="assets/conte.mp3?v=voix-directe" aria-label="Narration du prologue"></audio>
+<div class="story-tools">
+<button class="text-action" type="button" id="transcript-open"><i class="glyph scroll" aria-hidden="true"></i>Lire le texte</button>
+<button class="text-action" type="button" id="story-exit"><i class="glyph door" aria-hidden="true"></i>Quitter le conte</button>
+</div>
+<details class="arkane"><summary>L’Arkane, monnaie du royaume</summary><p id="arkane-description">Dans cet archipel flottant au-dessus d’un océan de confiture violette, les pièces sont moulées dans de la poussière de rêves recyclés. Un Arkane vaut 3,7 éclats de rire. Pour douze Arkanes, vous pouvez vous offrir la chaussette gauche d’une licorne.</p></details>
+<p id="audio-status" role="status"></p>
+<div class="market-entry"><a class="button" id="enter-market" href="#marche" hidden><i class="glyph key" aria-hidden="true"></i>Entrer au marché</a></div>
+</section>
+</div>
+<button class="motion-control secondary small-tool" id="merchant-motion" type="button" aria-controls="merchant-video" hidden><i class="glyph" aria-hidden="true"></i><span>Animer le portrait</span></button>
+</section>
+<dialog id="transcript" aria-labelledby="transcript-title">
+<form method="dialog"><button class="secondary close" aria-label="Fermer le texte"><i class="glyph cross" aria-hidden="true"></i><span>Fermer</span></button></form>
+<h2 id="transcript-title">Le conte de Ziboulia</h2>
+<div id="transcript-lines"></div>
+</dialog>
+<section class="section" id="atelier">
+<p class="eyebrow">L’atelier · 85 min</p><h2 tabindex="-1">Les règles du jeu</h2>
+<p class="intro">En binôme, incarnez un marchand et un acheteur. Votre mission est de convaincre en deux minutes, en adaptant vos arguments à la personne en face de vous.</p>
+<div class="objectifs" id="pourquoi">
+<h3>Pourquoi cet atelier ?</h3>
+<p>À qui pourrait servir un pot de confiture de silence ? Comme l’objet est imaginaire, chacun peut inventer sa réponse et oser prendre la parole. En écoutant votre acheteur, vous découvrirez ce qui compte pour lui et quels mots peuvent le convaincre.</p>
+<p>Vous pourrez vous appuyer sur cette expérience pour défendre une idée dans la vie de tous les jours ou expliquer à un employeur ce que vous pouvez apporter à son équipe.</p>
+</div>
+<div class="timeline">
+<article><p class="eyebrow">10 min</p><h3>Mise en scène</h3><p>Découvrez Ziboulia, formez les groupes et découvrez votre situation de vente.</p></article>
+<article><p class="eyebrow">10 min</p><h3>Préparation</h3><p>Le marchand prépare une accroche et trois arguments. L’acheteur imagine ses objections.</p><button type="button" class="secondary prep-launch" aria-haspopup="dialog"><i class="glyph clock-icon" aria-hidden="true"></i>Afficher le décompte · 10 min</button></article>
+<article><p class="eyebrow">45 min</p><h3>Le marché</h3><p>Jouez votre scène face caméra avec le formateur. Le public observe puis vote pour l’argumentation qui l’a convaincu.</p></article>
+<article><p class="eyebrow">20 min</p><h3>Débriefing</h3><p>Partagez vos ressentis et repérez une idée à réutiliser lors d’un entretien ou d’un salon de l’emploi.</p></article>
+</div>
+<div class="next-scene"><a class="button secondary" href="#marche"><i class="glyph key" aria-hidden="true"></i>Entrer au marché</a></div>
+</section>
+<section class="section" id="marche">
+<div class="market-heading"><div><p class="eyebrow">Les étals du royaume</p><h2 tabindex="-1">Les six défis</h2>
+<p class="intro">Choisissez une situation ou tirez une carte au hasard. Chaque objet vous invite à essayer une façon différente de convaincre.</p>
+</div>
+<button type="button" class="sealed-card" id="draw" aria-haspopup="dialog">
+<span class="seal" aria-hidden="true">Z</span><span>Tirer un défi</span>
+</button>
+<button type="button" class="secondary prep-launch" aria-haspopup="dialog"><i class="glyph clock-icon" aria-hidden="true"></i>Afficher le décompte · 10 min</button>
+</div>
+<div class="cards" id="cards"></div>
+<div class="next-scene"><a class="button secondary" href="#debrief"><i class="glyph voices" aria-hidden="true"></i>Passer au débriefing</a></div>
+</section>
+<section class="section" id="debrief">
+<p class="eyebrow">Débriefing collectif</p>
+<h2 tabindex="-1">Qu’est-ce qui a convaincu ?</h2>
+<p class="intro">Comment avez-vous vécu ces deux minutes ? Puis choisissez un moment qui vous a marqué. Racontez ce qui s’est passé et échangez sur ce qui a donné envie d’écouter, de croire le marchand ou d’acheter son objet.</p>
+<div class="timeline">
+<article><h3>L’accroche</h3><p>Quelle phrase, quel geste ou quel ton vous a donné envie d’écouter ? À quel moment avez-vous compris ce que le marchand proposait ?</p></article>
+<article><h3>Les attentes de l’acheteur</h3><p>Qu’est-ce qui comptait pour l’acheteur ? Quand le marchand a-t-il montré qu’il avait compris son besoin ou son objection ?</p></article>
+<article><h3>Les arguments et les exemples</h3><p>Quel argument vous a le plus convaincu, et pourquoi ? Quel exemple vous a aidé à imaginer l’utilité de l’objet ? Qu’a répondu le marchand quand l’acheteur a exprimé un doute ?</p></article>
+<article><h3>La conclusion</h3><p>Comment le marchand a-t-il terminé dans le temps imparti ? Quelle suite a-t-il proposée ? Si vous étiez l’acheteur, qu’auriez-vous eu envie de faire à ce moment-là ?</p></article>
+</div>
+<p class="intro">Pour terminer, quelle idée entendue au marché aimeriez-vous essayer la prochaine fois que vous devrez convaincre quelqu’un ?</p>
+<div class="next-scene"><a class="button secondary" href="#prologue"><i class="glyph shop" aria-hidden="true"></i>Retour à la boutique</a></div>
+</section>
+</main>
+<footer>Digital Factory · Atelier de prise de parole</footer>
+<dialog id="challenge" aria-labelledby="challenge-title">
+<form method="dialog"><button class="secondary close" aria-label="Fermer le défi"><i class="glyph cross" aria-hidden="true"></i><span>Fermer</span></button></form>
+<div class="card-stage">
+<div class="card-turn">
+<div class="card-back" aria-hidden="true"><span class="seal">Z</span></div>
+<div class="card-face"><img id="challenge-image" alt=""></div>
+</div>
+</div>
+<div class="dialog-copy"><h2 id="challenge-title" tabindex="-1"></h2>
+<audio id="card-chime" controls hidden preload="auto" src="assets/tintement-carte.mp3?v=shine" aria-label="Tintement de la carte"></audio>
+<button id="show-mission" type="button" aria-controls="mission" hidden><i class="glyph scroll" aria-hidden="true"></i>Découvrir la mission</button>
+<div id="mission"><p id="challenge-text"></p><details><summary>Une piste pour préparer la scène</summary><p id="challenge-tip"></p></details><details><summary>Faire le lien avec la recherche d’emploi</summary><p id="challenge-transfer"></p></details><button id="to-timer" class="prep-launch" type="button" aria-haspopup="dialog"><i class="glyph clock-icon" aria-hidden="true"></i>Afficher les 10 minutes de préparation</button></div></div>
+</dialog>
+<dialog id="prep-clock" aria-labelledby="prep-title">
+<button type="button" id="close-clock" class="secondary close"><i class="glyph cross" aria-hidden="true"></i>Fermer</button>
+<div class="timer">
+<div class="watch-face"><div id="clock" role="timer" aria-label="Temps de préparation restant">10:00</div></div>
+<div class="timer-panel"><h2 id="prep-title">Temps de préparation</h2><div class="actions">
+<button type="button" id="start"><i class="glyph play" aria-hidden="true"></i><span>Démarrer</span></button>
+<button type="button" class="secondary" id="reset"><i class="glyph rewind" aria-hidden="true"></i>Revenir à 10 min</button>
+</div><p id="timer-status" role="status"></p></div></div>
+</dialog>
+</body>
+</html>

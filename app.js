@@ -1,0 +1,393 @@
+const challenges = [
+  ["flocon", "Le flocon de neige de 1987", "Vendez un flocon de neige de 1987 à un habitant du désert qui possède déjà tout. Quel est votre prix plancher ?", "Cherchez ce qui peut encore intéresser votre client et ce qui rend le flocon unique à ses yeux.", "Comment vous démarquer auprès d’un employeur qui a déjà reçu beaucoup de candidatures ?"],
+  ["entonnoir", "L’entonnoir pour taupes voyageuses", "Un client vous demande à quoi sert un entonnoir pour taupes voyageuses. Inventez une histoire pour justifier son existence et son prix de 45 Arkanes.", "Racontez l’origine de l’objet et une situation précise où il a servi.", "Racontez une expérience concrète qui montre une de vos compétences."],
+  ["confiture", "La confiture de silence", "Un client rapporte son pot de confiture de silence. Il le trouve trop bruyant. Faites en sorte qu’il reparte avec deux pots de plus.", "Écoutez sa critique, reformulez-la et cherchez une réponse qui tient compte de ce qu’il attendait.", "Comment répondriez-vous à un recruteur qui vous dit que vous manquez d’expérience ?"],
+  ["girafe", "L’accessoire de la girafe ninja", "Inventez l’accessoire de mode indispensable à une girafe ninja et vendez-le-lui.", "Demandez-lui ce qu’elle recherche. A-t-elle besoin de discrétion, de rapidité ou d’un accessoire adapté à son long cou ?", "Comment adapteriez-vous votre présentation à un recruteur, à un employeur rencontré sur un salon ou à un conseiller ?"],
+  ["boite", "La boîte au potentiel infini", "Vendez une boîte vide qui renferme un potentiel infini. Que dites-vous à votre client ?", "Posez une question ouverte et faites imaginer à votre client ce qu’il pourrait mettre dans la boîte.", "Comment valoriser votre potentiel lors d’une reconversion ou d’une recherche de premier emploi ?"],
+  ["allumette", "L’allumette du cracheur de feu", "Vendez une allumette à un cracheur de feu du grand cirque de Ziboulia. Il utilise un briquet depuis des années.", "Anticipez son objection et trouvez une situation où votre allumette lui serait utile.", "Que pouvez-vous apporter à un employeur qui a déjà quelqu’un ou une solution en place ?"]
+];
+
+const get = id => document.getElementById(id);
+const dialog = get("challenge");
+const cards = get("cards");
+const cardChime = get("card-chime");
+const doorSpell = get("door-spell");
+const doorbell = get("press-doorbell");
+const timerStart = get("start");
+const startLabel = timerStart.querySelector("span");
+const startIcon = timerStart.querySelector(".glyph");
+const watchFace = document.querySelector(".watch-face");
+let previousDraw = -1;
+
+function playChime(audio) {
+  audio.currentTime = 0;
+  audio.play().catch(error => {
+    if (error.name !== "AbortError") audio.hidden = false;
+  });
+}
+
+function openChallenge(index, drawn = false) {
+  const [image, title, scene, tip, transfer] = challenges[index];
+  get("challenge-image").src = `assets/${image}.webp`;
+  get("challenge-title").textContent = title;
+  get("challenge-text").textContent = scene;
+  get("challenge-tip").textContent = tip;
+  get("challenge-transfer").textContent = transfer;
+  dialog.querySelectorAll("details").forEach(detail => { detail.open = false; });
+  dialog.classList.toggle("drawn", drawn);
+  get("mission").hidden = drawn;
+  get("show-mission").hidden = !drawn;
+  dialog.scrollTop = 0;
+  dialog.showModal();
+  doorSpell.pause();
+  playChime(cardChime);
+}
+
+challenges.forEach(([image, title], index) => {
+  const button = document.createElement("button");
+  button.className = "card";
+  const illustration = document.createElement("img");
+  illustration.src = `assets/${image}.webp`;
+  illustration.alt = "";
+  illustration.loading = "lazy";
+  const label = document.createElement("span");
+  label.textContent = title;
+  if (image === "flocon" || image === "allumette") {
+    const artwork = document.createElement("span");
+    artwork.className = `market-detail ${image}`;
+    artwork.setAttribute("aria-hidden", "true");
+    artwork.append(illustration);
+    button.append(artwork);
+  } else {
+    button.append(illustration);
+  }
+  button.append(label);
+  button.addEventListener("click", () => openChallenge(index));
+  cards.append(button);
+});
+
+get("draw").addEventListener("click", () => {
+  const choices = challenges.map((_, index) => index).filter(index => index !== previousDraw);
+  previousDraw = choices[Math.floor(Math.random() * choices.length)];
+  openChallenge(previousDraw, true);
+});
+get("show-mission").addEventListener("click", () => {
+  get("mission").hidden = false;
+  get("show-mission").hidden = true;
+  get("challenge-title").focus({ preventScroll: true });
+});
+
+const prepClock = get("prep-clock");
+document.querySelectorAll(".prep-launch").forEach(button => {
+  button.addEventListener("click", () => {
+    if (dialog.open) dialog.close();
+    prepClock.showModal();
+    timerStart.focus({ preventScroll: true });
+    // Fullscreen the document so the modal remains in the browser's top layer.
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().then(() => {
+        if (prepClock.open) prepClock.dataset.ownsFullscreen = "true";
+        else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      }).catch(() => {});
+    }
+  });
+});
+get("close-clock").addEventListener("click", () => prepClock.close());
+prepClock.addEventListener("close", () => {
+  if (prepClock.dataset.ownsFullscreen && document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+  delete prepClock.dataset.ownsFullscreen;
+});
+
+const fullDuration = 10 * 60 * 1000;
+let remaining = fullDuration;
+let deadline = 0;
+let interval = 0;
+
+function showTime() {
+  const seconds = Math.ceil(remaining / 1000);
+  watchFace.style.setProperty("--time-left", (seconds * 1000 / fullDuration * 360) + "deg");
+  get("clock").textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+function stopTimer() {
+  startIcon.className = "glyph play";
+  clearInterval(interval);
+  interval = 0;
+}
+
+function tick() {
+  remaining = Math.max(0, deadline - performance.now());
+  showTime();
+  if (remaining === 0) {
+    stopTimer();
+    startLabel.textContent = "Recommencer";
+    get("timer-status").textContent = "La préparation est terminée.";
+  }
+}
+
+timerStart.addEventListener("click", () => {
+  if (interval) {
+    tick();
+    if (remaining === 0) return;
+    stopTimer();
+    startLabel.textContent = "Reprendre";
+    return;
+  }
+  if (remaining === 0) remaining = fullDuration;
+  get("timer-status").textContent = "";
+  deadline = performance.now() + remaining;
+  startIcon.className = "glyph pause";
+  startLabel.textContent = "Mettre en pause";
+  showTime();
+  interval = setInterval(tick, 100);
+});
+
+get("reset").addEventListener("click", () => {
+  stopTimer();
+  remaining = fullDuration;
+  startLabel.textContent = "Démarrer";
+  get("timer-status").textContent = "";
+  showTime();
+});
+
+const narration = get("narration");
+doorbell.addEventListener("click", event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  playChime(doorSpell);
+});
+const caption = get("story-caption");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const merchantVideo = get("merchant-video");
+const motionControl = get("merchant-motion");
+const rulesClip = get("rules-clip");
+const skipClip = get("skip-clip");
+const prologue = get("prologue");
+
+function updateMotionControl() {
+  get("prologue").classList.toggle("still", merchantVideo.paused);
+  motionControl.querySelector(".glyph").className = merchantVideo.paused ? "glyph play" : "glyph pause";
+  motionControl.querySelector("span").textContent = merchantVideo.paused ? "Animer le portrait" : "Figer le portrait";
+}
+
+function playPortrait() {
+  merchantVideo.play().catch(updateMotionControl);
+}
+
+let allowPortraitMotion = !reducedMotion.matches;
+
+function applyMotionPreference() {
+  if (!allowPortraitMotion || prologue.hidden) {
+    merchantVideo.pause();
+  } else {
+    playPortrait();
+  }
+}
+
+if (merchantVideo.canPlayType("video/mp4")) {
+  motionControl.hidden = false;
+  merchantVideo.addEventListener("play", updateMotionControl);
+  merchantVideo.addEventListener("pause", updateMotionControl);
+  merchantVideo.addEventListener("error", () => {
+    motionControl.hidden = true;
+    merchantVideo.removeAttribute("src");
+    merchantVideo.load();
+  }, { once: true });
+  motionControl.addEventListener("click", () => {
+    allowPortraitMotion = merchantVideo.paused;
+    applyMotionPreference();
+  });
+  reducedMotion.addEventListener("change", () => {
+    allowPortraitMotion = !reducedMotion.matches;
+    applyMotionPreference();
+  });
+}
+
+let activeLine = -1;
+
+function updateCaption() {
+  const cueIndex = story.findLastIndex(cue => cue.start <= narration.currentTime);
+  if (cueIndex < 0 || cueIndex === activeLine) return;
+  activeLine = cueIndex;
+  caption.textContent = story[cueIndex].text;
+  if (!reducedMotion.matches) {
+    caption.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 260 });
+  }
+  get("enter-market").hidden = cueIndex !== story.length - 1;
+}
+
+for (const cue of story) {
+  const paragraph = document.createElement("p");
+  paragraph.textContent = cue.text;
+  get("transcript-lines").append(paragraph);
+  if (cue.aside) {
+    const aside = document.createElement("p");
+    aside.textContent = get(cue.aside).textContent;
+    get("transcript-lines").append(aside);
+  }
+}
+
+function closeStory() {
+  narration.pause();
+  narration.currentTime = 0;
+  get("conte").hidden = true;
+  get("welcome").hidden = false;
+}
+
+get("listen").addEventListener("click", () => {
+  doorSpell.pause();
+  narration.currentTime = 0;
+  get("welcome").hidden = true;
+  get("conte").hidden = false;
+  get("story-title").focus({ preventScroll: true });
+  get("audio-status").textContent = "";
+  updateCaption();
+  narration.play().catch(() => {
+    get("audio-status").textContent = "Utilisez le lecteur audio ou choisissez « Lire le texte ».";
+  });
+});
+
+get("story-exit").addEventListener("click", () => {
+  closeStory();
+  get("listen").focus({ preventScroll: true });
+});
+get("transcript-open").addEventListener("click", () => {
+  narration.pause();
+  get("transcript").showModal();
+});
+
+narration.addEventListener("timeupdate", updateCaption);
+narration.addEventListener("seeked", updateCaption);
+// Keep each room directly linkable, including the anchors used by earlier versions.
+const rooms = Array.from(document.querySelectorAll("main > section"));
+const gameLinks = document.querySelectorAll(".gamebar a");
+const skipLink = document.querySelector(".skip");
+
+const rulesRoom = get("atelier");
+let exitFade = null;
+
+function closeRulesClip() {
+  if (exitFade) {
+    exitFade.cancel();
+    exitFade = null;
+    rulesRoom.hidden = true;
+    rulesRoom.inert = false;
+    prologue.classList.remove("leaving-rules");
+    prologue.style.removeProperty("--clip-height");
+  }
+  rulesClip.hidden = true;
+  skipClip.hidden = true;
+  rulesClip.pause();
+  prologue.classList.remove("playing-rules");
+  prologue.querySelector(".hero-inner").inert = false;
+  motionControl.inert = false;
+}
+
+function finishRulesClip() {
+  if (!rulesClip.hidden && !prologue.hidden) location.hash = "atelier";
+}
+
+function dissolveIntoRules() {
+  if (rulesClip.hidden || prologue.hidden) return;
+  if (reducedMotion.matches) {
+    if (rulesClip.ended) finishRulesClip();
+    return;
+  }
+  if (!exitFade) {
+    prologue.style.setProperty("--clip-height", prologue.offsetHeight + "px");
+    prologue.classList.add("leaving-rules");
+    rulesRoom.inert = true;
+    rulesRoom.hidden = false;
+    exitFade = prologue.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 1050, easing: "ease-in-out", fill: "forwards"
+    });
+    exitFade.onfinish = () => {
+      if (rulesClip.ended) finishRulesClip();
+    };
+  } else if (rulesClip.ended && exitFade.playState === "finished") {
+    finishRulesClip();
+  }
+}
+
+rulesClip.addEventListener("timeupdate", () => {
+  if (rulesClip.currentTime >= rulesClip.duration - 0.48) dissolveIntoRules();
+});
+rulesClip.addEventListener("ended", dissolveIntoRules);
+rulesClip.addEventListener("error", finishRulesClip);
+rulesClip.addEventListener("playing", () => {
+  if (!rulesClip.hidden) prologue.classList.add("playing-rules");
+});
+
+function startRulesClip(event) {
+  if (prologue.hidden || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (!rulesClip.hidden) return;
+  if (!get("conte").hidden) closeStory();
+  doorSpell.pause();
+  prologue.querySelector(".hero-inner").inert = true;
+  motionControl.inert = true;
+  rulesClip.currentTime = 0;
+  rulesClip.hidden = false;
+  skipClip.hidden = false;
+  skipClip.focus({ preventScroll: true });
+  rulesClip.play().catch(error => {
+    if (error.name !== "AbortError") finishRulesClip();
+  });
+}
+document.querySelectorAll('.gamebar a[href="#atelier"], #welcome a[href="#atelier"]').forEach(link => {
+  link.addEventListener("click", startRulesClip);
+});
+
+document.querySelector(".brand").addEventListener("click", () => {
+  if (!rulesClip.hidden) {
+    closeRulesClip();
+    applyMotionPreference();
+  }
+  if (!get("conte").hidden) {
+    closeStory();
+    get("listen").focus({ preventScroll: true });
+  }
+});
+skipLink.addEventListener("click", event => {
+  event.preventDefault();
+  const room = rooms.find(section => !section.hidden);
+  const heading = room === get("prologue") && !get("conte").hidden
+    ? get("story-title") : room.querySelector("h1, h2");
+  heading.tabIndex = -1;
+  heading.focus();
+});
+
+function showRoom(moveFocus) {
+  if (!rulesClip.hidden) closeRulesClip();
+  const target = document.getElementById(location.hash.slice(1));
+  const room = target?.closest("main > section") || (location.hash ? get("prologue") : get("seuil"));
+  const atDoor = room === get("seuil");
+  const enteringShop = moveFocus && room === prologue && document.body.classList.contains("at-door");
+  document.body.classList.toggle("at-door", atDoor);
+  if (atDoor) {
+    doorSpell.pause();
+    cardChime.pause();
+  }
+  if (room !== get("prologue") && !get("conte").hidden) closeStory();
+  rooms.forEach(section => { section.hidden = section !== room; });
+  prologue.classList.toggle("entering-shop", enteringShop);
+  skipLink.hash = room.id;
+  gameLinks.forEach(link => {
+    if (link.hash === "#" + room.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  applyMotionPreference();
+  if (target === get("pourquoi")) {
+    target.scrollIntoView();
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  if (moveFocus) {
+    const focusTarget = atDoor ? doorbell : room.querySelector("h1, h2");
+    if (!atDoor) focusTarget.tabIndex = -1;
+    focusTarget.focus({ preventScroll: true });
+  }
+}
+window.addEventListener("hashchange", () => showRoom(true));
+showRoom(false);

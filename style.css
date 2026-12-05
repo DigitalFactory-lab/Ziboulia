@@ -40,10 +40,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:1rem;pa
 @media(max-width:850px){.timeline,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-video{object-position:63% center}}
 @media(max-width:540px){header{flex-wrap:wrap}.hero{align-items:end;min-height:36rem}.hero-video{height:75%;object-position:65% top}.hero::before{background:linear-gradient(0deg,#141b15 5%,#141b15e8 40%,transparent 85%)}.hero-inner{padding:2rem 0}.motion-control{top:.75rem;right:.75rem;bottom:auto}.timeline,.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.objectifs{max-width:47rem;margin:1.75rem 0;padding:1.15rem 1.4rem;background:var(--card);border-left:2px solid var(--gold)}
-.objectifs h3{margin-bottom:.55rem}
-.objectifs p{margin:0;color:var(--muted)}
-.objectifs p+p{margin-top:.65rem}
 
 [hidden] { display: none !important; }
 .hero { overflow: clip; }

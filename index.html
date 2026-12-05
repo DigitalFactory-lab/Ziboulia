@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#141b15">
 <meta name="description" content="Un atelier de prise de parole au Royaume de Ziboulia.">
 <title>Marchand de l’inimaginable · Atelier Digital Factory</title>
-<link rel="stylesheet" href="style.css?v=etoiles">
-<link rel="stylesheet" href="game.css?v=fumee-isolee">
+<link rel="stylesheet" href="style.css?v=regles">
+<link rel="stylesheet" href="game.css?v=regles-raccord">
 <script src="story.js?v=arkane" defer></script>
 <script src="app.js?v=coup-du-sort" defer></script>
 </head>
@@ -65,8 +65,8 @@
 </a>
 </section>
 <section class="hero" id="prologue" aria-label="La boutique du marchand">
-<video class="hero-video" id="merchant-video" muted playsinline loop preload="none" poster="assets/marchand.webp?v=boucle-x3" aria-hidden="true" tabindex="-1" src="assets/marchand.mp4?v=boucle-x3"></video>
-<video class="hero-video" id="rules-clip" hidden playsinline preload="none" aria-label="Le marchand avant les règles du jeu" src="assets/vers-les-regles.mp4?v=verre"></video>
+<video class="hero-video" id="merchant-video" muted playsinline loop preload="none" poster="assets/marchand.webp?v=raccord" aria-hidden="true" tabindex="-1" src="assets/marchand.mp4?v=raccord"></video>
+<video class="hero-video" id="rules-clip" hidden playsinline preload="none" aria-label="Le marchand avant les règles du jeu" src="assets/vers-les-regles.mp4?v=raccord"></video>
 <a class="button secondary" id="skip-clip" href="#atelier" hidden>Passer aux règles</a>
 <div class="lamplight" aria-hidden="true">
   <i style="--x:59%; --y:5%; --delay:-4s"></i>
@@ -118,18 +118,28 @@
 <div id="transcript-lines"></div>
 </dialog>
 <section class="section" id="atelier">
-<p class="eyebrow">L’atelier · 85 min</p><h2 tabindex="-1">Les règles du jeu</h2>
-<p class="intro">En binôme, incarnez un marchand et un acheteur. Votre mission est de convaincre en deux minutes, en adaptant vos arguments à la personne en face de vous.</p>
-<div class="objectifs" id="pourquoi">
-<h3>Pourquoi cet atelier ?</h3>
-<p>À qui pourrait servir un pot de confiture de silence ? Comme l’objet est imaginaire, chacun peut inventer sa réponse et oser prendre la parole. En écoutant votre acheteur, vous découvrirez ce qui compte pour lui et quels mots peuvent le convaincre.</p>
-<p>Vous pourrez vous appuyer sur cette expérience pour défendre une idée dans la vie de tous les jours ou expliquer à un employeur ce que vous pouvez apporter à son équipe.</p>
+<div class="rules-opening">
+  <p class="eyebrow">L’atelier · 85 min</p>
+  <h2 tabindex="-1">Les règles <em>du jeu</em></h2>
+  <p class="rules-lead">En binôme, incarnez un marchand et un acheteur.</p>
+  <p class="rules-mission">Votre mission est de <strong>convaincre en deux minutes</strong>, en adaptant vos arguments à la personne en face de vous.</p>
 </div>
+<section class="rules-purpose" id="pourquoi" aria-labelledby="purpose-title">
+  <div>
+    <h3 id="purpose-title">Pourquoi cet atelier ?</h3>
+    <p class="rules-question">À qui pourrait servir un pot de confiture de silence ?</p>
+  </div>
+  <div class="rules-copy">
+    <p>Comme l’objet est imaginaire, chacun peut inventer sa réponse et oser prendre la parole. En écoutant votre acheteur, vous découvrirez ce qui compte pour lui et quels mots peuvent le convaincre.</p>
+    <p>Vous pourrez vous appuyer sur cette expérience pour défendre une idée dans la vie de tous les jours ou expliquer à un employeur ce que vous pouvez apporter à son équipe.</p>
+  </div>
+</section>
+<h3 class="rules-sequence-title">Le déroulé de l’atelier</h3>
 <div class="timeline">
-<article><p class="eyebrow">10 min</p><h3>Mise en scène</h3><p>Découvrez Ziboulia, formez les groupes et découvrez votre situation de vente.</p></article>
-<article><p class="eyebrow">10 min</p><h3>Préparation</h3><p>Le marchand prépare une accroche et trois arguments. L’acheteur imagine ses objections.</p><button type="button" class="secondary prep-launch" aria-haspopup="dialog"><i class="glyph clock-icon" aria-hidden="true"></i>Afficher le décompte · 10 min</button></article>
-<article><p class="eyebrow">45 min</p><h3>Le marché</h3><p>Jouez votre scène face caméra avec le formateur. Le public observe puis vote pour l’argumentation qui l’a convaincu.</p></article>
-<article><p class="eyebrow">20 min</p><h3>Débriefing</h3><p>Partagez vos ressentis et repérez une idée à réutiliser lors d’un entretien ou d’un salon de l’emploi.</p></article>
+<article><p class="eyebrow">10 min</p><h4>Mise en scène</h4><p>Découvrez Ziboulia, formez les groupes et découvrez votre situation de vente.</p></article>
+<article><p class="eyebrow">10 min</p><h4>Préparation</h4><p>Le marchand prépare une accroche et trois arguments. L’acheteur imagine ses objections.</p><button type="button" class="secondary prep-launch" aria-haspopup="dialog"><i class="glyph clock-icon" aria-hidden="true"></i>Afficher le décompte · 10 min</button></article>
+<article><p class="eyebrow">45 min</p><h4>Le marché</h4><p>Jouez votre scène face caméra avec le formateur. Le public observe puis vote pour l’argumentation qui l’a convaincu.</p></article>
+<article><p class="eyebrow">20 min</p><h4>Débriefing</h4><p>Partagez vos ressentis et repérez une idée à réutiliser lors d’un entretien ou d’un salon de l’emploi.</p></article>
 </div>
 <div class="next-scene"><a class="button secondary" href="#marche"><i class="glyph key" aria-hidden="true"></i>Entrer au marché</a></div>
 </section>

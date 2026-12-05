@@ -7,9 +7,9 @@
 <meta name="description" content="Un atelier de prise de parole au Royaume de Ziboulia.">
 <title>Marchand de l’inimaginable · Atelier Digital Factory</title>
 <link rel="stylesheet" href="style.css?v=etoiles">
-<link rel="stylesheet" href="game.css?v=flocon-fumee">
+<link rel="stylesheet" href="game.css?v=coup-du-sort">
 <script src="story.js?v=arkane" defer></script>
-<script src="app.js?v=flocon-fumee" defer></script>
+<script src="app.js?v=coup-du-sort" defer></script>
 </head>
 <body class="at-door">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -134,7 +134,7 @@
 <div class="next-scene"><a class="button secondary" href="#marche"><i class="glyph key" aria-hidden="true"></i>Entrer au marché</a></div>
 </section>
 <section class="section" id="marche">
-<div class="market-heading"><div><p class="eyebrow">Les étals du royaume</p><h2 tabindex="-1">Les six défis</h2>
+<div class="market-heading"><div><p class="eyebrow"><button id="fate-trigger" type="button" aria-label="Les étals du royaume · Déclencher le coup du sort" aria-haspopup="dialog" aria-controls="fate">Les étals du royaume</button></p><h2 tabindex="-1">Les six défis</h2>
 <p class="intro">Choisissez une situation ou tirez une carte au hasard. Chaque objet vous invite à essayer une façon différente de convaincre.</p>
 </div>
 <button type="button" class="sealed-card" id="draw" aria-haspopup="dialog">
@@ -160,6 +160,14 @@
 </section>
 </main>
 <footer>Digital Factory · Atelier de prise de parole</footer>
+<dialog id="fate" aria-labelledby="fate-title">
+  <form method="dialog">
+    <button id="leave-fate" type="submit" aria-label="Coup du sort · Revenir au marché">
+      <span id="fate-title">Coup du sort</span>
+    </button>
+  </form>
+  <audio id="thunder" preload="auto" src="assets/tonnerre.mp3"></audio>
+</dialog>
 <dialog id="challenge" aria-labelledby="challenge-title">
 <form method="dialog"><button class="secondary close" aria-label="Fermer le défi"><i class="glyph cross" aria-hidden="true"></i><span>Fermer</span></button></form>
 <div class="card-stage">

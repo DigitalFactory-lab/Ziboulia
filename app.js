@@ -82,6 +82,20 @@ get("show-mission").addEventListener("click", () => {
 });
 
 const prepClock = get("prep-clock");
+const fate = get("fate");
+const thunder = get("thunder");
+get("fate-trigger").addEventListener("click", () => {
+  fate.showModal();
+  cardChime.pause();
+  doorSpell.pause();
+  thunder.currentTime = 0;
+  // The scene remains usable when the browser or device silences audio.
+  thunder.play().catch(() => {});
+});
+fate.addEventListener("close", () => {
+  if (!fate.open) thunder.pause();
+});
+
 document.querySelectorAll(".prep-launch").forEach(button => {
   button.addEventListener("click", () => {
     if (dialog.open) dialog.close();
@@ -363,6 +377,7 @@ skipLink.addEventListener("click", event => {
 });
 
 function showRoom(moveFocus) {
+  if (fate.open) fate.close();
   if (!rulesClip.hidden) closeRulesClip();
   const target = document.getElementById(location.hash.slice(1));
   const room = target?.closest("main > section") || (location.hash ? get("prologue") : get("seuil"));

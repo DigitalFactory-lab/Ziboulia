@@ -307,31 +307,20 @@ function finishRulesClip() {
 }
 
 function dissolveIntoRules() {
-  if (rulesClip.hidden || prologue.hidden) return;
-  if (reducedMotion.matches) {
-    if (rulesClip.ended) finishRulesClip();
-    return;
-  }
-  if (!exitFade) {
-    prologue.style.setProperty("--clip-height", prologue.offsetHeight + "px");
-    prologue.classList.add("leaving-rules");
-    rulesRoom.inert = true;
-    rulesRoom.hidden = false;
-    exitFade = prologue.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 1050, easing: "ease-in-out", fill: "forwards"
-    });
-    exitFade.onfinish = () => {
-      if (rulesClip.ended) finishRulesClip();
-    };
-  } else if (rulesClip.ended && exitFade.playState === "finished") {
-    finishRulesClip();
-  }
+  if (exitFade || rulesClip.hidden || prologue.hidden || reducedMotion.matches) return;
+  const remaining = rulesClip.duration - rulesClip.currentTime;
+  if (!(remaining > 0 && remaining <= 0.75)) return;
+  prologue.style.setProperty("--clip-height", prologue.offsetHeight + "px");
+  prologue.classList.add("leaving-rules");
+  rulesRoom.inert = true;
+  rulesRoom.hidden = false;
+  exitFade = prologue.animate([{ opacity: 1 }, { opacity: 0 }], {
+    duration: remaining * 1000 / rulesClip.playbackRate, easing: "ease-in-out", fill: "forwards"
+  });
 }
 
-rulesClip.addEventListener("timeupdate", () => {
-  if (rulesClip.currentTime >= rulesClip.duration - 0.48) dissolveIntoRules();
-});
-rulesClip.addEventListener("ended", dissolveIntoRules);
+rulesClip.addEventListener("timeupdate", dissolveIntoRules);
+rulesClip.addEventListener("ended", finishRulesClip);
 rulesClip.addEventListener("error", finishRulesClip);
 rulesClip.addEventListener("playing", () => {
   if (!rulesClip.hidden) prologue.classList.add("playing-rules");

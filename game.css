@@ -107,7 +107,7 @@ body {
 .hero.playing-rules :is(.hero-inner, .motion-control, .lamplight, .scene-frame) { opacity: 0; pointer-events: none; }
 @keyframes reveal-rules-clip { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  .hero.playing-rules #rules-clip { animation: reveal-rules-clip .4s ease-in-out both; }
+  .hero.playing-rules #rules-clip { animation: reveal-rules-clip .22s ease-in-out both; }
   .hero :is(.hero-inner, .motion-control, .lamplight, .scene-frame) { transition: opacity .85s ease-in-out; }
 }
 button:not(.card,.text-action,.sealed-card), .button {
@@ -378,8 +378,8 @@ button.motion-control.secondary {
     animation: snow-hover 3s ease-in-out -1.5s infinite alternate;
   }
   @keyframes snow-hover {
-    from { transform: translate(-.45%, 1.3%) rotate(-9deg); }
-    to { transform: translate(.45%, -3.4%) rotate(10deg); }
+    from { transform: translate(-.405%, 1.17%) rotate(-8.1deg); }
+    to { transform: translate(.405%, -3.06%) rotate(9deg); }
   }
   .allumette .detail-window {
     mix-blend-mode: screen;
@@ -410,8 +410,8 @@ button.motion-control.secondary {
   }
   @keyframes smoke-rise {
     0% { opacity: 0; transform: translate(-5%, 8%) scale(.87, .92); }
-    32% { opacity: .85; }
-    68% { opacity: .58; }
+    32% { opacity: .425; }
+    68% { opacity: .29; }
     100% { opacity: 0; transform: translate(var(--drift), -93%) rotate(var(--sway)) scale(1.21, 1.14); }
   }
   #marche .card:focus-visible { transform: translateY(-2px); }
@@ -674,54 +674,28 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
   touch-action: manipulation;
   cursor: default;
 }
-#leave-fate::before, #leave-fate::after {
+#leave-fate::before {
   content: "";
   position: absolute;
+  inset: 0;
   pointer-events: none;
   z-index: -1;
+  background: #000;
 }
-#leave-fate::before {
-  inset: 0;
-  background: #020101;
-}
-#leave-fate::after {
-  width: min(94%, 56rem);
-  height: min(34vw, 17rem);
-  left: 50%;
-  top: 53%;
-  transform: translate(-50%, -40%);
-  background: radial-gradient(ellipse, #690e0ac9, #3c0608af 32%, transparent 70%);
-}
-.fate-cartouche {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(93%, 52rem, 176vh);
-  text-align: center;
-}
-.fate-cartouche img, #fate-title { grid-area: 1 / 1; }
-#fate .fate-cartouche img {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  background: transparent;
-}
-.fate-cartouche::after {
-  content: "";
+#leave-fate .fate-engraving {
   position: absolute;
-  inset: 25% 21% 20%;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 64%, #910f16a6, #53080b7d 39%, transparent 70%);
+  width: min(112%, 92rem, 178vh);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  grid-area: 1 / 1;
+  background: transparent;
+  mask-image: radial-gradient(ellipse 75% 85% at center, black 62%, transparent 98%);
 }
-#fate-title {
-  z-index: 1;
-  white-space: nowrap;
-  color: #f3d9a1;
-  font: 600 clamp(1.65rem, min(6.7vw, 13vh), 4.35rem)/1.05 var(--serif);
-  letter-spacing: -.025em;
-  text-shadow: 0 1px 0 #493016, 0 2px 3px #100302, 0 0 .45em #a7171855;
+#leave-fate:focus-visible {
+  outline: 1px solid #806346;
+  outline-offset: -5px;
 }
-#leave-fate:focus-visible #fate-title { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
 
 /* The mask grows over the actual market and settles to an opaque black screen. */
 @property --fate-ink {
@@ -737,16 +711,11 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
       radial-gradient(ellipse farthest-corner at 110% 98%, #000 calc(var(--fate-ink) - 23%), transparent calc(var(--fate-ink) + 12%));
     animation: fate-blackout .86s cubic-bezier(.40,.02,.66,.94) both;
   }
-  #fate[open] #leave-fate::after { animation: fate-ember .65s .57s ease-out both; }
-  #fate[open] .fate-cartouche { animation: fate-inscription .48s .72s ease-out both; }
+  #fate[open] .fate-engraving { animation: fate-inscription .48s .72s ease-out both; }
   @keyframes fate-blackout {
     from { --fate-ink: -32%; opacity: 0; }
     30% { opacity: 1; }
     to { --fate-ink: 110%; opacity: 1; }
   }
-  @keyframes fate-ember { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes fate-inscription {
-    from { opacity: 0; transform: translateY(3px); }
-    to { opacity: 1; transform: none; }
-  }
+  @keyframes fate-inscription { from { opacity: 0; } to { opacity: 1; } }
 }

@@ -220,7 +220,6 @@ button.motion-control.secondary {
   --image-ratio: 1.66233766; /* 2560 × 1540 */
 }
 .market-detail.allumette {
-  --art: url("assets/allumette.webp");
   --image-ratio: 1.77777778; /* 2560 × 1440 */
 }
 .card-face {
@@ -271,12 +270,12 @@ button.motion-control.secondary {
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--art) center / 100% 100% no-repeat;
   }
   .flocon .detail-window {
     mask-image: radial-gradient(ellipse 7.5% 16.8% at 18.7% 59.8%, #000 78%, transparent);
   }
   .flocon .detail-window::before {
+    background: var(--art) center / 100% 100% no-repeat;
     /* Keep the brass label and the reflection on the dome in the still image. */
     mask-image: linear-gradient(transparent 46%, #000 50%, #000 71.6%, transparent 74.2%);
     transform-origin: 18.7% 60.8%;
@@ -288,24 +287,36 @@ button.motion-control.secondary {
   }
   .allumette .detail-window {
     mix-blend-mode: screen;
-    mask-image: radial-gradient(ellipse 9% 29% at 22% 47%, #000 45%, transparent);
+    /* Keep all moving light above the snout, including the lowest frame. */
+    clip-path: polygon(13% 13%, 34% 13%, 34% 47%, 24% 59%, 21% 66%, 15% 66%);
   }
   .allumette .detail-window::before, .allumette .detail-window::after {
-    --sway: -7deg;
-    transform-origin: 19% 72%;
-    /* Isolate the pale vapour so the shelving stays still underneath. */
-    filter: grayscale(1) brightness(1.7) contrast(2.8);
-    animation: smoke-rise 3.8s linear -1s infinite both;
+    /* Sample only the 180 × 233 px curl at (462, 641) in the 2560 × 1440 photo.
+       Cropping happens before motion, so no frame can pick up the dragon. */
+    inset: 45% auto auto 18%;
+    width: 7.8%;
+    height: 20%;
+    background: url("assets/allumette.webp") 19.4118% 53.1069% / 1422.2222% 618.0258% no-repeat;
+    mask-image: radial-gradient(ellipse 31% 29% at 29% 42%, #000 46%, transparent),
+      radial-gradient(ellipse 29% 29% at 48% 49%, #000 48%, transparent),
+      radial-gradient(ellipse 15% 24% at 58% 74%, #000 46%, transparent),
+      radial-gradient(ellipse 13% 21% at 49% 20%, #000 40%, transparent);
+    filter: grayscale(1) brightness(1.85) contrast(3);
+    transform-origin: 42% 85%;
+    --sway: -10deg;
+    --drift: 11%;
+    animation: smoke-rise 4s ease-in-out -1s infinite both;
   }
   .allumette .detail-window::after {
-    --sway: 6deg;
-    animation-delay: -2.9s;
+    --sway: 13deg;
+    --drift: 34%;
+    animation-delay: -3s;
   }
   @keyframes smoke-rise {
-    0% { opacity: 0; transform: translateY(3%) scale(.91, .88); }
-    32% { opacity: .8; }
-    66% { opacity: .63; }
-    100% { opacity: 0; transform: translateY(-9%) rotate(var(--sway)) scale(1.13, 1.14); }
+    0% { opacity: 0; transform: translate(-5%, 8%) scale(.87, .92); }
+    32% { opacity: .85; }
+    68% { opacity: .58; }
+    100% { opacity: 0; transform: translate(var(--drift), -93%) rotate(var(--sway)) scale(1.21, 1.14); }
   }
   #marche .card:focus-visible { transform: translateY(-2px); }
   #atelier::before { animation: shop-light 8s ease-in-out -3s infinite alternate; }

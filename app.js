@@ -28,7 +28,7 @@ function playChime(audio) {
 
 function openChallenge(index, drawn = false) {
   const [image, title, scene, tip, transfer] = challenges[index];
-  get("challenge-image").src = `assets/${image}.webp`;
+  dialog.querySelector(".card-face").replaceChildren(createArtwork(image, true));
   get("challenge-title").textContent = title;
   get("challenge-text").textContent = scene;
   get("challenge-tip").textContent = tip;
@@ -43,25 +43,29 @@ function openChallenge(index, drawn = false) {
   playChime(cardChime);
 }
 
-challenges.forEach(([image, title], index) => {
-  const button = document.createElement("button");
-  button.className = "card";
+function createArtwork(image, expanded = false) {
   const illustration = document.createElement("img");
   illustration.src = `assets/${image}.webp`;
   illustration.alt = "";
-  illustration.loading = "lazy";
+  if (expanded) illustration.id = "challenge-image";
+  else illustration.loading = "lazy";
+  if (image !== "flocon" && image !== "allumette") return illustration;
+
+  const artwork = document.createElement("span");
+  artwork.className = `market-detail ${image}`;
+  artwork.setAttribute("aria-hidden", "true");
+  const detail = document.createElement("i");
+  detail.className = "detail-window";
+  artwork.append(illustration, detail);
+  return artwork;
+}
+
+challenges.forEach(([image, title], index) => {
+  const button = document.createElement("button");
+  button.className = "card";
   const label = document.createElement("span");
   label.textContent = title;
-  if (image === "flocon" || image === "allumette") {
-    const artwork = document.createElement("span");
-    artwork.className = `market-detail ${image}`;
-    artwork.setAttribute("aria-hidden", "true");
-    artwork.append(illustration);
-    button.append(artwork);
-  } else {
-    button.append(illustration);
-  }
-  button.append(label);
+  button.append(createArtwork(image), label);
   button.addEventListener("click", () => openChallenge(index));
   cards.append(button);
 });

@@ -9,9 +9,9 @@
 <link rel="preload" href="assets/fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=polices-locales">
-<link rel="stylesheet" href="game.css?v=surlignage-fondu">
+<link rel="stylesheet" href="game.css?v=fin">
 <script src="story.js?v=mots-surlignes" defer></script>
-<script src="app.js?v=surlignage-fondu" defer></script>
+<script src="app.js?v=fin" defer></script>
 </head>
 <body class="at-door">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -173,7 +173,7 @@
 <article><h3>La conclusion</h3><p>Comment le marchand a-t-il terminé dans le temps imparti ? Quelle suite a-t-il proposée ? Si vous étiez l’acheteur, qu’auriez-vous eu envie de faire à ce moment-là ?</p></article>
 </div>
 <p class="intro">Pour terminer, quelle idée entendue au marché aimeriez-vous essayer la prochaine fois que vous devrez convaincre quelqu’un ?</p>
-<div class="next-scene"><a class="button secondary" href="#prologue"><i class="glyph shop" aria-hidden="true"></i>Retour à la boutique</a></div>
+<div class="next-scene"><a class="button secondary" href="#prologue"><i class="glyph shop" aria-hidden="true"></i>Retour à la boutique</a><button type="button" id="finale-launch" aria-haspopup="dialog" aria-controls="finale"><i class="glyph door" aria-hidden="true"></i>Fermer la boutique</button></div>
 </section>
 </main>
 <footer>Digital Factory · Atelier de prise de parole</footer>
@@ -186,6 +186,45 @@
     </button>
   </form>
   <audio id="thunder" preload="auto" src="assets/tonnerre.mp3?v=521194"></audio>
+</dialog>
+<dialog id="finale" aria-label="Fin de l’atelier">
+  <video id="finale-video" playsinline preload="none" src="assets/fin.mp4?v=1" aria-label="La boutique du marchand ferme pour la nuit"></video>
+  <button type="button" class="secondary" id="finale-skip">Passer</button>
+  <form method="dialog">
+    <button id="leave-finale" type="submit" aria-label="Fin · Revenir au débriefing" hidden>
+      <span class="finale-engraving">
+        <img src="assets/fin.webp?v=1" width="1672" height="941" alt="" decoding="async">
+      </span>
+      <span class="door-dust" aria-hidden="true">
+    <i style="--x:18%; --y:37%; --delay:-2s"></i>
+    <i style="--x:37%; --y:35%; --delay:-2s"></i>
+    <i class="glint" style="--x:23%; --y:47%; --delay:-5s"></i>
+    <i style="--x:27%; --y:55%; --delay:-8s"></i>
+    <i style="--x:47%; --y:42%; --delay:-2s"></i>
+    <i style="--x:19%; --y:32%; --delay:-1s"></i>
+    <i style="--x:37%; --y:55%; --delay:-5s"></i>
+    <i style="--x:36%; --y:66%; --delay:-8s"></i>
+    <i class="glint" style="--x:44%; --y:57%; --delay:-5s"></i>
+    <i class="glint" style="--x:36%; --y:44%; --delay:-7s"></i>
+    <i class="glint" style="--x:50%; --y:66%; --delay:-6s"></i>
+    <i class="glint" style="--x:66%; --y:41%; --delay:-1s"></i>
+    <i style="--x:53%; --y:31%; --delay:-8s"></i>
+    <i style="--x:71%; --y:60%; --delay:-6s"></i>
+    <i style="--x:45%; --y:66%; --delay:-3s"></i>
+    <i class="glint" style="--x:78%; --y:46%; --delay:-2s"></i>
+    <i style="--x:23%; --y:38%; --delay:-8s"></i>
+    <i style="--x:32%; --y:54%; --delay:-1s"></i>
+    <i class="glint" style="--x:61%; --y:55%; --delay:-4s"></i>
+    <i class="glint" style="--x:52%; --y:40%; --delay:-5s"></i>
+    <i style="--x:60%; --y:45%; --delay:-3s"></i>
+    <i style="--x:61%; --y:31%; --delay:-4s"></i>
+    <i style="--x:59%; --y:72%; --delay:-7s"></i>
+    <i style="--x:18%; --y:51%; --delay:-7s"></i>
+    <i style="--x:56%; --y:46%; --delay:-8s"></i>
+    <i style="--x:84%; --y:30%; --delay:-2s"></i>
+      </span>
+    </button>
+  </form>
 </dialog>
 <dialog id="challenge" aria-labelledby="challenge-title">
 <form method="dialog"><button class="secondary close" aria-label="Fermer le défi"><i class="glyph cross" aria-hidden="true"></i><span>Fermer</span></button></form>

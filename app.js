@@ -494,6 +494,7 @@ skipLink.addEventListener("click", event => {
 
 function showRoom(moveFocus) {
   if (fate.open) fate.close();
+  if (get("finale").open) get("finale").close();
   if (!rulesClip.hidden) closeRulesClip();
   const target = document.getElementById(location.hash.slice(1));
   const room = target?.closest("main > section") || (location.hash ? get("prologue") : get("seuil"));
@@ -508,6 +509,9 @@ function showRoom(moveFocus) {
   rooms.forEach(section => { section.hidden = section !== room; });
   // Load the clip as soon as the shop opens, so « Règles du jeu » starts it without waiting.
   if (room === prologue && rulesClip.preload !== "auto") rulesClip.preload = "auto";
+  // Same for the closing film once the group reaches the debriefing.
+  const finaleClip = get("finale-video");
+  if (room.id === "debrief" && finaleClip.preload !== "auto") finaleClip.preload = "auto";
   prologue.classList.toggle("entering-shop", enteringShop);
   skipLink.hash = room.id;
   gameLinks.forEach(link => {
@@ -526,5 +530,42 @@ function showRoom(moveFocus) {
     focusTarget.focus({ preventScroll: true });
   }
 }
+// Closing: the shop shuts for the night, then the engraved « Fin » with drifting sparks.
+// A click, Échap or « Passer » leads on; closing the plaque returns to the debriefing.
+const finale = get("finale");
+const finaleVideo = get("finale-video");
+const finaleSkip = get("finale-skip");
+const leaveFinale = get("leave-finale");
+
+function showFinaleEnd() {
+  if (!finale.open || finale.classList.contains("ended")) return;
+  finaleVideo.pause();
+  finaleSkip.hidden = true;
+  leaveFinale.hidden = false;
+  finale.classList.add("ended");
+  leaveFinale.focus({ preventScroll: true });
+}
+
+get("finale-launch").addEventListener("click", () => {
+  narration.pause();
+  doorSpell.pause();
+  cardChime.pause();
+  finale.classList.remove("ended");
+  leaveFinale.hidden = true;
+  finaleSkip.hidden = false;
+  finale.showModal();
+  finaleVideo.currentTime = 0;
+  finaleVideo.play().catch(error => {
+    if (error.name !== "AbortError") showFinaleEnd();
+  });
+});
+finaleVideo.addEventListener("ended", showFinaleEnd);
+finaleVideo.addEventListener("error", showFinaleEnd);
+finaleSkip.addEventListener("click", showFinaleEnd);
+finale.addEventListener("close", () => {
+  finaleVideo.pause();
+  finale.classList.remove("ended");
+});
+
 window.addEventListener("hashchange", () => showRoom(true));
 showRoom(false);

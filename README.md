@@ -10,6 +10,10 @@ Quand tous les groupes ont tiré leur défi, le formateur appuie sur la touche *
 
 Chaque défi ouvert pendant la séance, par le tirage ou en cliquant sur sa carte, reçoit l’étiquette « Attribué ». « Tirer un défi » ne pioche que parmi les défis restants, ce qui évite de donner le même objet à deux groupes. Le lien « Remettre les six défis en jeu », sous les cartes, efface les étiquettes avant une nouvelle séance. Les étiquettes résistent à un rechargement de la page et repartent à zéro dans un nouvel onglet.
 
+## Fin de l’atelier
+
+Sur la page du débriefing, « Fermer la boutique » lance le film de clôture (`assets/fin.mp4`, musique atténuée sur les deux dernières secondes), puis la plaque « Fin » apparaît avec ses scintillements. « Passer » saute le film ; un clic sur la plaque ou la touche Échap ramène au débriefing.
+
 ## Polices
 
 DM Sans et Playfair Display sont hébergées dans `assets/fonts` (licence SIL Open Font License 1.1, textes joints). Le site garde donc son apparence sur un réseau qui bloque Google Fonts.

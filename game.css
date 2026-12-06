@@ -847,3 +847,70 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
 @media (prefers-reduced-motion: no-preference) {
   #story-caption .spoken-word { transition: background-size var(--sweep, .3s) linear; }
 }
+
+/* Fin de l'atelier : la boutique ferme (film), puis la plaque « Fin » scintille
+   comme la sonnette de l'entrée. */
+#debrief .next-scene { gap: 1rem; flex-wrap: wrap; }
+#finale {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #000;
+  box-shadow: none;
+}
+#finale::backdrop { background: #000; }
+#finale-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+#finale.ended #finale-video { visibility: hidden; }
+#finale-skip { position: absolute; z-index: 2; right: 4%; bottom: 1.5rem; }
+#finale form { position: absolute; inset: 0; pointer-events: none; }
+#leave-finale {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: default;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+#leave-finale[hidden] { display: none; }
+#leave-finale:focus-visible { outline: 1px solid #806346; outline-offset: -5px; }
+.finale-engraving {
+  position: relative;
+  width: min(112%, 92rem, 178vh);
+  grid-area: 1 / 1;
+  mask-image: radial-gradient(ellipse 53% 54% at center, black 77%, transparent 92%);
+}
+.finale-engraving img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  background: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #finale.ended .finale-engraving { animation: finale-rise 2.2s ease-out both; }
+  #finale.ended .door-dust { animation: finale-sparks 2.8s .6s ease-in both; }
+  @keyframes finale-rise {
+    from { opacity: 0; filter: blur(6px); transform: scale(1.03); }
+    to { opacity: 1; filter: blur(0); transform: none; }
+  }
+  @keyframes finale-sparks { from { opacity: 0; } to { opacity: 1; } }
+}

@@ -331,43 +331,87 @@ dialog.plateau-card {
 button.plateau-pick, button.plateau-away { box-shadow: none; }
 button.plateau-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ring); }
 
-/* Plus d'air autour du panneau de droite (et marge de sécurité pour les
-   projecteurs qui rognent les bords). */
+/* ----- Mise en page du panneau (révision) -----
+   Marge de sécurité à droite pour les projecteurs qui rognent les bords,
+   et de l'espace vertical entre le tour de jeu, le message et les équipes. */
 .plateau {
   grid-template-columns: minmax(0, 1fr) minmax(21rem, 27rem);
   gap: clamp(1.4rem, 3vw, 3.2rem);
-  padding: clamp(1rem, 2.2vh, 2rem) clamp(1.4rem, 3.4vw, 3.8rem);
+  padding: clamp(.9rem, 2vh, 2rem) clamp(1.4rem, 3.4vw, 3.8rem);
 }
 .plateau-panel {
-  gap: 1.15rem;
-  padding: clamp(1.3rem, 2vw, 2.1rem) clamp(1.3rem, 2.2vw, 2.3rem);
+  gap: clamp(.9rem, 2.4vh, 1.8rem);
+  padding: clamp(1.1rem, 2.4vh, 2rem) clamp(1.3rem, 2.2vw, 2.3rem);
 }
-.plateau-dice-row { gap: 1.2rem; }
-.plateau-status { padding-right: .4rem; }
-.plateau-teams { gap: .55rem; }
-.plateau-team { gap: .85rem; padding: .45rem .7rem .45rem .55rem; }
-.plateau-team-where { white-space: nowrap; }
-.plateau-tools { gap: .6rem 1.6rem; }
-/* Écrans peu hauts (portable, tablette) : on resserre la hauteur, pas les côtés. */
-@media (max-height: 860px) and (min-width: 901px) {
-  .plateau-panel { gap: .8rem; padding-block: 1.1rem; }
-  .plateau-panel h2 { font-size: clamp(1.6rem, 2vw, 2.1rem); }
-  .plateau-now .plateau-pawn-mini { width: 3.2rem; }
-  .plateau-now strong { font-size: 1.55rem; }
-  .plateau-die { width: 4rem; }
-  .plateau-go { padding-block: .6rem; }
-  .plateau-team { padding-block: .3rem; }
-  .plateau-team .plateau-pawn-mini { width: 2.05rem; }
-  button.plateau-away { min-height: 36px; width: 36px; }
-  .plateau-howto { padding-top: .3rem; }
+.plateau-panel.is-playing > .eyebrow { display: none; }
+.plateau-panel.is-playing h2 { font-size: clamp(1.5rem, 1.9vw, 2.1rem); }
+#plateau-game { display: grid; gap: clamp(.9rem, 2.4vh, 1.8rem); }
+#plateau-game[hidden] { display: none; }
+
+.plateau-turn-box {
+  display: grid;
+  gap: clamp(.9rem, 2.3vh, 1.5rem);
+  padding: clamp(.9rem, 2vh, 1.4rem) clamp(.9rem, 1.4vw, 1.3rem);
+  border: 1px solid #6e5f42;
+  border-radius: .7rem;
+  background: #0f1712b3;
 }
-.plateau-dice-row { margin-top: .35rem; padding-right: 6px; } /* l'ombre « pile de cartes » du bouton reste dans le panneau */
-.plateau-setup .plateau-go, #plateau-setup .plateau-go { width: calc(100% - 6px); }
-@media (max-height: 860px) and (min-width: 901px) {
-  .plateau { padding-block: .8rem; }
-  .plateau-panel { gap: .7rem; padding-block: 1rem; }
-  .plateau-dice-row { margin-top: .15rem; }
+.plateau-now { gap: 1rem; }
+.plateau-now .plateau-pawn-mini { width: clamp(3.2rem, 5.5vh, 4.2rem); }
+.plateau-dice-row { gap: 1.2rem; padding-right: 6px; }
+.plateau-die { width: clamp(3.8rem, 7vh, 5.2rem); }
+.plateau-go { padding-block: clamp(.6rem, 1.4vh, .9rem); }
+.plateau-status {
+  min-height: 2.9em;
+  margin: 0;
+  padding-top: clamp(.6rem, 1.4vh, 1rem);
+  border-top: 1px solid #3f3a2a;
+  font-size: clamp(1rem, 1.15vw, 1.2rem);
+  line-height: 1.45;
 }
+
+.plateau-teams-title {
+  margin: 0 0 calc(-1 * clamp(.4rem, 1.2vh, 1rem));
+  font: 700 .8rem var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.plateau-teams { grid-template-columns: 1fr; gap: .4rem; }
+.plateau-team {
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: none;
+  gap: .75rem;
+  padding: .3rem .45rem .3rem .4rem;
+}
+.plateau-team .plateau-pawn-mini { width: 2.1rem; }
+.plateau-team-name { font-size: 1.05rem; line-height: 1.2; white-space: nowrap; }
+.plateau-team-where { font-size: .88rem; white-space: nowrap; }
+button.plateau-away { min-height: 34px; width: 34px; font-size: .9rem; }
+.plateau-panel.is-playing .plateau-back { display: none; }
+
+.plateau-howto { margin-top: auto; padding-top: .3rem; }
+.plateau-tools {
+  margin-top: auto;
+  padding-top: clamp(.6rem, 1.6vh, 1rem);
+  border-top: 1px solid #3f3a2a;
+  gap: .5rem 1.4rem;
+  font-size: .95rem;
+}
+.plateau-panel:not(.is-playing) .plateau-tools { margin-top: 0; }
+#plateau-setup .plateau-go { width: calc(100% - 6px); }
+
+.plateau-card-rules {
+  margin: .4rem auto 0;
+  max-width: 40rem;
+  padding-left: 1.3rem;
+  text-align: left;
+  font: 500 clamp(1.05rem, 1.5vw, 1.4rem)/1.45 var(--sans);
+  color: #f3e7cc;
+}
+.plateau-card-rules li + li { margin-top: .45rem; }
+.plateau-card-rules b { color: var(--gold); }
+
 /* Écrans moyens (tablette, petit portable) : les cases n'affichent plus que
    leur symbole et, pour le dirigeable et le toboggan, la case d'arrivée. */
 @media (max-width: 1300px) and (min-width: 901px) {
@@ -375,4 +419,45 @@ button.plateau-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--rin
   .plateau-label b { font-size: clamp(.8rem, 1.1vw, .95rem); }
   .plateau-number { font-size: .72rem; top: .22rem; left: .35rem; }
   .plateau-square .glyph { font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
+}
+
+/* Écrans peu hauts : en partie, le titre laisse sa place au tour de jeu
+   (il reste lu par les lecteurs d'écran). */
+@media (max-height: 860px) and (min-width: 901px) {
+  .plateau-panel.is-playing h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-height: 860px) and (min-width: 901px) {
+  .plateau-teams { gap: .3rem; }
+  .plateau-team { padding-block: .2rem; }
+  .plateau-team .plateau-pawn-mini { width: 1.9rem; }
+  button.plateau-away { min-height: 30px; width: 30px; font-size: .82rem; }
+}
+@media (max-height: 740px) and (min-width: 901px) {
+  .plateau { padding-block: .6rem; }
+  .plateau-panel { gap: .8rem; padding-block: .9rem; }
+  #plateau-game { gap: .8rem; }
+  .plateau-turn-box { gap: .95rem; padding-block: .85rem; }
+  .plateau-now .plateau-pawn-mini { width: 2.9rem; }
+  .plateau-now strong { font-size: 1.45rem; }
+  .plateau-die { width: 3.5rem; }
+  .plateau-status { min-height: 2.6em; padding-top: .5rem; }
+}
+.plateau { grid-template-columns: minmax(0, 1fr) minmax(21rem, 29rem); }
+.plateau-board { min-width: 0; }
+.plateau-go > span:last-child { white-space: nowrap; }
+/* Grands écrans (projection) : la liste des équipes profite de la hauteur. */
+@media (min-height: 900px) and (min-width: 901px) {
+  .plateau-teams { gap: .6rem; }
+  .plateau-team { padding-block: .5rem; }
+  .plateau-team .plateau-pawn-mini { width: 2.6rem; }
+  .plateau-team-name { font-size: 1.2rem; }
+  .plateau-team-where { font-size: .95rem; }
+  button.plateau-away { min-height: 38px; width: 38px; }
 }

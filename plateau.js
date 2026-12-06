@@ -104,6 +104,9 @@
   const soundButton = get("plateau-sound");
   const newButton = get("plateau-new");
   const card = get("plateau-card");
+  const panel = document.querySelector(".plateau-panel");
+  const helpButton = get("plateau-help");
+  const howto = get("plateau-howto");
   const fanfare = get("plateau-fanfare");
 
   let state = load();
@@ -480,7 +483,7 @@
   let settle = null;
   let countdown = 0;
 
-  function showCard({ kind, icon, tone, title, text = "", answer = "", timer = 0, list = null, actions }) {
+  function showCard({ kind, icon, tone, title, text = "", answer = "", timer = 0, list = null, rules = null, actions }) {
     return new Promise(done => {
       settle = done;
       card.className = `plateau-card tone-${tone}`;
@@ -489,7 +492,12 @@
       get("plateau-card-title").textContent = title;
       const body = get("plateau-card-text");
       body.replaceChildren();
-      if (list) {
+      if (rules) {
+        const rulesList = document.createElement("ul");
+        rulesList.className = "plateau-card-rules";
+        rulesList.innerHTML = rules;
+        body.append(rulesList);
+      } else if (list) {
         const ranking = document.createElement("ol");
         ranking.className = "plateau-ranking";
         for (const line of list) {
@@ -580,6 +588,10 @@
     setup.hidden = started;
     game.hidden = !started;
     newButton.hidden = !started;
+    // En partie, les règles passent dans une carte pour laisser la place au tour de jeu.
+    panel.classList.toggle("is-playing", started);
+    howto.hidden = started;
+    helpButton.hidden = !started;
     if (!started) return renderChoice();
     const team = current();
     const info = teamsInfo[team.id];
@@ -717,6 +729,16 @@
     state.sound = !state.sound;
     save();
     updateSound();
+  });
+
+  helpButton.addEventListener("click", () => {
+    if (busy || card.open) return;
+    showCard({
+      kind: "Comment jouer ?", icon: "g-question", tone: "question",
+      title: "La traversée de Ziboulia",
+      rules: get("plateau-rules").innerHTML,
+      actions: [{ id: "ok", label: "Compris", primary: true }]
+    });
   });
 
   startButton.addEventListener("click", startGame);

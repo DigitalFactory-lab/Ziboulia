@@ -10,10 +10,10 @@
 <link rel="preload" href="assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=polices-locales">
 <link rel="stylesheet" href="game.css?v=boutons-scintillants">
-<link rel="stylesheet" href="plateau.css?v=3">
+<link rel="stylesheet" href="plateau.css?v=8">
 <script src="story.js?v=mots-surlignes" defer></script>
 <script src="app.js?v=boutons-scintillants" defer></script>
-<script src="plateau.js?v=1" defer></script>
+<script src="plateau.js?v=2" defer></script>
 </head>
 <body class="at-door">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -180,20 +180,23 @@
     <button type="button" class="sealed-card plateau-go" id="plateau-start" disabled><span class="seal" aria-hidden="true">Z</span><span>Commencer la traversée</span></button>
   </div>
   <div id="plateau-game" hidden>
-    <div class="plateau-now">
-      <span class="plateau-pawn-mini" id="plateau-now-pawn" aria-hidden="true"></span>
-      <p><span class="plateau-now-label">À vous de jouer</span><strong id="plateau-now-name"></strong></p>
+    <div class="plateau-turn-box">
+      <div class="plateau-now">
+        <span class="plateau-pawn-mini" id="plateau-now-pawn" aria-hidden="true"></span>
+        <p><span class="plateau-now-label">À vous de jouer</span><strong id="plateau-now-name"></strong></p>
+      </div>
+      <div class="plateau-dice-row">
+        <div class="plateau-die" id="plateau-die" data-face="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button type="button" class="sealed-card plateau-go" id="plateau-roll"><span class="seal" aria-hidden="true">Z</span><span>Lancer le dé</span></button>
+      </div>
+      <p class="plateau-status" id="plateau-status" role="status"></p>
     </div>
-    <div class="plateau-dice-row">
-      <div class="plateau-die" id="plateau-die" data-face="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <button type="button" class="sealed-card plateau-go" id="plateau-roll"><span class="seal" aria-hidden="true">Z</span><span>Lancer le dé</span></button>
-    </div>
-    <p class="plateau-status" id="plateau-status" role="status"></p>
-    <ol class="plateau-teams" id="plateau-teams" aria-label="Les équipes"></ol>
+    <p class="plateau-teams-title" id="plateau-teams-title">Les équipes</p>
+    <ol class="plateau-teams" id="plateau-teams" aria-labelledby="plateau-teams-title"></ol>
   </div>
-  <details class="plateau-howto">
+  <details class="plateau-howto" id="plateau-howto">
     <summary>Comment jouer ?</summary>
-    <ul>
+    <ul id="plateau-rules">
       <li>Lancez le dé chacun votre tour et avancez votre pion.</li>
       <li><b>Étal</b> : 30 secondes pour convaincre. Si le groupe est convaincu, avancez de 2 cases.</li>
       <li><b>Question</b> : une question sur le conte. Bonne réponse : avancez d’une case.</li>
@@ -203,9 +206,10 @@
     </ul>
   </details>
   <div class="plateau-tools">
+    <button type="button" class="text-action" id="plateau-help" hidden><i class="glyph g-question" aria-hidden="true"></i><span>Règles</span></button>
     <button type="button" class="text-action" id="plateau-sound" aria-pressed="true"><i class="glyph g-volume" aria-hidden="true"></i><span>Son activé</span></button>
     <button type="button" class="text-action" id="plateau-new" hidden><i class="glyph rewind" aria-hidden="true"></i><span>Nouvelle partie</span></button>
-    <a class="text-action" href="#marche"><i class="glyph shop" aria-hidden="true"></i>Retour au marché</a>
+    <a class="text-action plateau-back" href="#marche"><i class="glyph shop" aria-hidden="true"></i>Retour au marché</a>
   </div>
 </aside>
 </section>

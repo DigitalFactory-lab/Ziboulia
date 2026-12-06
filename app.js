@@ -300,17 +300,67 @@ if (merchantVideo.canPlayType("video/mp4")) {
 }
 
 let activeLine = -1;
+let spokenWords = [];
+
+// Same split as the « marks » in story.js: spaces separate words,
+// and a lone « ? » or « ! » stays glued to the word before it.
+function captionWords(text) {
+  return text.split(/\s+/).reduce((words, word) => {
+    if (words.length && /^[?!:;»]+$/.test(word)) words[words.length - 1] += " " + word;
+    else words.push(word);
+    return words;
+  }, []);
+}
+
+function showCue(cue) {
+  const words = captionWords(cue.text);
+  const marks = cue.marks?.length === words.length ? cue.marks : null;
+  if (!marks) {
+    caption.textContent = cue.text;
+    spokenWords = [];
+    return;
+  }
+  spokenWords = words.map((word, index) => {
+    const span = document.createElement("span");
+    span.className = "spoken-word";
+    span.textContent = index < words.length - 1 ? word + " " : word;
+    // The highlight sweeps a word in the time the narrator takes to say it.
+    const next = marks[index + 1] ?? marks[index] + 0.45;
+    span.style.setProperty("--sweep", `${Math.min(Math.max(next - marks[index], 0.12), 0.6).toFixed(2)}s`);
+    return { span, at: marks[index] };
+  });
+  caption.replaceChildren(...spokenWords.map(word => word.span));
+}
+
+function updateSpokenWords() {
+  const now = narration.currentTime;
+  for (const word of spokenWords) word.span.classList.toggle("spoken", now >= word.at - 0.04);
+}
 
 function updateCaption() {
   const cueIndex = story.findLastIndex(cue => cue.start <= narration.currentTime);
-  if (cueIndex < 0 || cueIndex === activeLine) return;
-  activeLine = cueIndex;
-  caption.textContent = story[cueIndex].text;
-  if (!reducedMotion.matches) {
-    caption.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 260 });
+  if (cueIndex < 0) return;
+  if (cueIndex !== activeLine) {
+    activeLine = cueIndex;
+    showCue(story[cueIndex]);
+    if (!reducedMotion.matches) {
+      caption.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 260 });
+    }
+    get("enter-market").hidden = cueIndex !== story.length - 1;
   }
-  get("enter-market").hidden = cueIndex !== story.length - 1;
+  updateSpokenWords();
 }
+
+// timeupdate fires only a few times per second: follow the voice frame by frame.
+let captionFrame = 0;
+function followNarration() {
+  updateCaption();
+  captionFrame = narration.paused ? 0 : requestAnimationFrame(followNarration);
+}
+narration.addEventListener("play", () => {
+  cancelAnimationFrame(captionFrame);
+  captionFrame = requestAnimationFrame(followNarration);
+});
 
 for (const cue of story) {
   const paragraph = document.createElement("p");
@@ -456,6 +506,8 @@ function showRoom(moveFocus) {
   }
   if (room !== get("prologue") && !get("conte").hidden) closeStory();
   rooms.forEach(section => { section.hidden = section !== room; });
+  // Load the clip as soon as the shop opens, so « Règles du jeu » starts it without waiting.
+  if (room === prologue && rulesClip.preload !== "auto") rulesClip.preload = "auto";
   prologue.classList.toggle("entering-shop", enteringShop);
   skipLink.hash = room.id;
   gameLinks.forEach(link => {

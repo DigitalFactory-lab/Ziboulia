@@ -411,6 +411,25 @@ const skipLink = document.querySelector(".skip");
 
 const rulesRoom = get("atelier");
 let exitFade = null;
+// The skull lands out of frame just before the clip ends: the glass breaks
+// there and keeps ringing while the rules page appears.
+const glass = get("glass");
+const glassAt = 4.85;
+let glassArmed = false;
+
+function breakGlass() {
+  glassArmed = false;
+  glass.currentTime = 0;
+  glass.play().catch(() => {});
+}
+
+// Follow the clip frame by frame (timeupdate is too coarse for a 5-second film).
+function watchRulesClip() {
+  if (rulesClip.hidden) return;
+  if (glassArmed && rulesClip.currentTime >= glassAt) breakGlass();
+  dissolveIntoRules();
+  if (!rulesClip.ended && rulesClip.requestVideoFrameCallback) rulesClip.requestVideoFrameCallback(watchRulesClip);
+}
 
 function closeRulesClip() {
   if (exitFade) {
@@ -424,6 +443,7 @@ function closeRulesClip() {
   rulesClip.hidden = true;
   skipClip.hidden = true;
   rulesClip.pause();
+  glassArmed = false; // a glass already breaking keeps ringing on the rules page
   prologue.classList.remove("playing-rules");
   prologue.querySelector(".hero-inner").inert = false;
   motionControl.inert = false;
@@ -436,7 +456,7 @@ function finishRulesClip() {
 function dissolveIntoRules() {
   if (exitFade || rulesClip.hidden || prologue.hidden || reducedMotion.matches) return;
   const remaining = rulesClip.duration - rulesClip.currentTime;
-  if (!(remaining > 0 && remaining <= 0.75)) return;
+  if (!(remaining > 0 && remaining <= 0.45)) return; // let the throw be seen before the fade
   prologue.style.setProperty("--clip-height", prologue.offsetHeight + "px");
   prologue.classList.add("leaving-rules");
   rulesRoom.inert = true;
@@ -446,7 +466,10 @@ function dissolveIntoRules() {
   });
 }
 
-rulesClip.addEventListener("timeupdate", dissolveIntoRules);
+rulesClip.addEventListener("timeupdate", () => {
+  if (glassArmed && !rulesClip.hidden && rulesClip.currentTime >= glassAt) breakGlass();
+  dissolveIntoRules();
+});
 rulesClip.addEventListener("ended", finishRulesClip);
 rulesClip.addEventListener("error", finishRulesClip);
 rulesClip.addEventListener("playing", () => {
@@ -465,7 +488,9 @@ function startRulesClip(event) {
   rulesClip.hidden = false;
   skipClip.hidden = false;
   skipClip.focus({ preventScroll: true });
-  rulesClip.play().catch(error => {
+  glass.pause();
+  glassArmed = true;
+  rulesClip.play().then(watchRulesClip).catch(error => {
     if (error.name !== "AbortError") finishRulesClip();
   });
 }
@@ -476,6 +501,7 @@ document.querySelectorAll('.gamebar a[href="#atelier"], #welcome a[href="#atelie
 document.querySelector(".brand").addEventListener("click", () => {
   if (!rulesClip.hidden) {
     closeRulesClip();
+    glass.pause();
     applyMotionPreference();
   }
   if (!get("conte").hidden) {

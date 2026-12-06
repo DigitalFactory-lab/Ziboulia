@@ -729,12 +729,14 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
     inset: 0;
     pointer-events: none;
     background: url("assets/coup-du-sort.webp") center / 100% 100% no-repeat;
-    filter: sepia(.7) saturate(1.7) brightness(1.6);
+    filter: contrast(1.5) sepia(.65) saturate(1.35) brightness(3.4);
     mix-blend-mode: screen;
-    mask-image: linear-gradient(110deg, transparent 46%, black 50%, transparent 54%);
+    mask-image: linear-gradient(108deg,
+      transparent 39%, rgb(0 0 0 / .32) 45%, black 49%, black 51%,
+      rgb(0 0 0 / .48) 54%, transparent 60%);
     mask-size: 300% 100%;
     mask-repeat: no-repeat;
-    animation: fate-glint .42s 1.12s ease-in-out both;
+    animation: fate-glint .48s 1.12s cubic-bezier(.27,.05,.54,1) both;
   }
   @keyframes fate-impact {
     0%, 100% { transform: none; }
@@ -745,9 +747,9 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
     84% { transform: translate(1px, -1px); }
   }
   @keyframes fate-glint {
-    from { opacity: 0; mask-position: 100% center; }
-    30%, 70% { opacity: .55; }
-    to { opacity: 0; mask-position: 0% center; }
+    from { opacity: 0; mask-position: 91% center; }
+    12%, 78% { opacity: 1; }
+    to { opacity: 0; mask-position: 9% center; }
   }
   @keyframes fate-blackout {
     from { --fate-ink: -32%; opacity: 0; }

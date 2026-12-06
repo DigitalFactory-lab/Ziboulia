@@ -330,3 +330,49 @@ dialog.plateau-card {
 }
 button.plateau-pick, button.plateau-away { box-shadow: none; }
 button.plateau-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ring); }
+
+/* Plus d'air autour du panneau de droite (et marge de sécurité pour les
+   projecteurs qui rognent les bords). */
+.plateau {
+  grid-template-columns: minmax(0, 1fr) minmax(21rem, 27rem);
+  gap: clamp(1.4rem, 3vw, 3.2rem);
+  padding: clamp(1rem, 2.2vh, 2rem) clamp(1.4rem, 3.4vw, 3.8rem);
+}
+.plateau-panel {
+  gap: 1.15rem;
+  padding: clamp(1.3rem, 2vw, 2.1rem) clamp(1.3rem, 2.2vw, 2.3rem);
+}
+.plateau-dice-row { gap: 1.2rem; }
+.plateau-status { padding-right: .4rem; }
+.plateau-teams { gap: .55rem; }
+.plateau-team { gap: .85rem; padding: .45rem .7rem .45rem .55rem; }
+.plateau-team-where { white-space: nowrap; }
+.plateau-tools { gap: .6rem 1.6rem; }
+/* Écrans peu hauts (portable, tablette) : on resserre la hauteur, pas les côtés. */
+@media (max-height: 860px) and (min-width: 901px) {
+  .plateau-panel { gap: .8rem; padding-block: 1.1rem; }
+  .plateau-panel h2 { font-size: clamp(1.6rem, 2vw, 2.1rem); }
+  .plateau-now .plateau-pawn-mini { width: 3.2rem; }
+  .plateau-now strong { font-size: 1.55rem; }
+  .plateau-die { width: 4rem; }
+  .plateau-go { padding-block: .6rem; }
+  .plateau-team { padding-block: .3rem; }
+  .plateau-team .plateau-pawn-mini { width: 2.05rem; }
+  button.plateau-away { min-height: 36px; width: 36px; }
+  .plateau-howto { padding-top: .3rem; }
+}
+.plateau-dice-row { margin-top: .35rem; padding-right: 6px; } /* l'ombre « pile de cartes » du bouton reste dans le panneau */
+.plateau-setup .plateau-go, #plateau-setup .plateau-go { width: calc(100% - 6px); }
+@media (max-height: 860px) and (min-width: 901px) {
+  .plateau { padding-block: .8rem; }
+  .plateau-panel { gap: .7rem; padding-block: 1rem; }
+  .plateau-dice-row { margin-top: .15rem; }
+}
+/* Écrans moyens (tablette, petit portable) : les cases n'affichent plus que
+   leur symbole et, pour le dirigeable et le toboggan, la case d'arrivée. */
+@media (max-width: 1300px) and (min-width: 901px) {
+  .plateau-label { font-size: 0; letter-spacing: 0; }
+  .plateau-label b { font-size: clamp(.8rem, 1.1vw, .95rem); }
+  .plateau-number { font-size: .72rem; top: .22rem; left: .35rem; }
+  .plateau-square .glyph { font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
+}

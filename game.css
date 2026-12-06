@@ -915,22 +915,52 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
   @keyframes finale-sparks { from { opacity: 0; } to { opacity: 1; } }
 }
 
-/* Les six défis flottent doucement sur l'étal, chacun à son rythme.
-   L'animation passe par « translate » et « rotate » pour laisser « transform »
-   au survol. Un défi attribué se pose : son mouvement se fige sur place. */
+/* Les deux boutons du marché flottent et laissent échapper de petites
+   étincelles, comme la poussière dorée de l'entrée. « translate » et
+   « rotate » laissent « transform » au survol. */
+.sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.sparks i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffedc3;
+  box-shadow: 0 0 3px 1px #ffdc92, 0 0 9px 2px #d8993790;
+  opacity: 0;
+}
+.sparks .glint {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: #fff4d5;
+  box-shadow: none;
+  filter: drop-shadow(0 0 3px #ffd98f);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+#draw:disabled .sparks { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  #cards .card {
-    animation: card-float var(--float-time, 6.5s) ease-in-out var(--float-delay, 0s) infinite alternate both;
-  }
-  #cards .card:nth-child(1) { --float-time: 6.2s; --float-delay: -1.3s; --float-tilt: -.35deg; }
-  #cards .card:nth-child(2) { --float-time: 7.4s; --float-delay: -4.6s; --float-tilt: .3deg; }
-  #cards .card:nth-child(3) { --float-time: 5.6s; --float-delay: -2.9s; --float-tilt: .4deg; }
-  #cards .card:nth-child(4) { --float-time: 6.9s; --float-delay: -5.8s; --float-tilt: -.3deg; }
-  #cards .card:nth-child(5) { --float-time: 5.9s; --float-delay: -.4s; --float-tilt: .35deg; }
-  #cards .card:nth-child(6) { --float-time: 7.1s; --float-delay: -3.7s; --float-tilt: -.4deg; }
-  #cards .card.attributed { animation-play-state: paused; }
-  @keyframes card-float {
+  #draw { animation: button-float 4.2s ease-in-out -1.2s infinite alternate both; --float: 11px; --tilt: -1.2deg; }
+  #market-clock { animation: button-float 5.3s ease-in-out -3.4s infinite alternate both; --float: 6px; --tilt: .8deg; }
+  #draw:disabled { animation: none; }
+  .sparks i { animation: spark-rise var(--cycle, 3s) var(--delay, 0s) ease-out infinite; }
+  @keyframes button-float {
     from { translate: 0 2px; rotate: 0deg; }
-    to { translate: 0 -6px; rotate: var(--float-tilt, .3deg); }
+    to { translate: 0 calc(-1 * var(--float)); rotate: var(--tilt); }
   }
+  @keyframes spark-rise {
+    0% { opacity: 0; transform: translate(0, 4px) scale(.6); }
+    18% { opacity: 1; }
+    60% { opacity: .75; }
+    100% { opacity: 0; transform: translate(var(--sway, 8px), calc(-1 * var(--rise, 30px))) scale(.35); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sparks { display: none; }
 }

@@ -18,7 +18,7 @@ const startLabel = timerStart.querySelector("span");
 const startIcon = timerStart.querySelector(".glyph");
 const watchFace = document.querySelector(".watch-face");
 const drawButton = get("draw");
-const drawLabel = drawButton.lastElementChild;
+const drawLabel = drawButton.querySelector(".draw-label");
 const resetDraws = get("reset-draws");
 // Bump a version when an illustration file changes so browsers fetch the new one.
 const artVersions = { flocon: "plaque-1987" };

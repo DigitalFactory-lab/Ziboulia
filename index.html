@@ -9,9 +9,9 @@
 <link rel="preload" href="assets/fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=polices-locales">
-<link rel="stylesheet" href="game.css?v=cartes-flottantes">
+<link rel="stylesheet" href="game.css?v=boutons-scintillants">
 <script src="story.js?v=mots-surlignes" defer></script>
-<script src="app.js?v=verre-dans-le-clip" defer></script>
+<script src="app.js?v=boutons-scintillants" defer></script>
 </head>
 <body class="at-door">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -155,9 +155,9 @@
 <p class="intro">Choisissez une situation ou tirez une carte au hasard. Chaque objet vous invite à essayer une façon différente de convaincre.</p>
 </div>
 <button type="button" class="sealed-card" id="draw" aria-haspopup="dialog">
-<span class="seal" aria-hidden="true">Z</span><span>Tirer un défi</span>
+<span class="seal" aria-hidden="true">Z</span><span class="draw-label">Tirer un défi</span><span class="sparks" aria-hidden="true"><i style="--x:52%; --y:33%; --delay:-0.7s; --cycle:3.5s; --sway:14px; --rise:41px"></i><i class="glint" style="--x:25%; --y:35%; --delay:-2.3s; --cycle:3.2s; --sway:11px; --rise:42px"></i><i style="--x:86%; --y:-3%; --delay:-3.2s; --cycle:3.2s; --sway:9px; --rise:36px"></i><i style="--x:38%; --y:25%; --delay:-1.6s; --cycle:2.8s; --sway:-8px; --rise:32px"></i><i style="--x:71%; --y:64%; --delay:-3.0s; --cycle:2.9s; --sway:-14px; --rise:22px"></i><i class="glint" style="--x:67%; --y:64%; --delay:-0.3s; --cycle:3.3s; --sway:9px; --rise:24px"></i><i style="--x:12%; --y:27%; --delay:-0.0s; --cycle:3.1s; --sway:6px; --rise:43px"></i><i style="--x:75%; --y:65%; --delay:-1.4s; --cycle:3.0s; --sway:-4px; --rise:30px"></i><i style="--x:26%; --y:13%; --delay:-3.1s; --cycle:3.3s; --sway:-4px; --rise:26px"></i></span>
 </button>
-<button type="button" class="secondary prep-launch" aria-haspopup="dialog"><i class="glyph clock-icon" aria-hidden="true"></i>Afficher le décompte · 10 min</button>
+<button type="button" class="secondary prep-launch" id="market-clock" aria-haspopup="dialog"><i class="glyph clock-icon" aria-hidden="true"></i>Afficher le décompte · 10 min<span class="sparks" aria-hidden="true"><i style="--x:40%; --y:63%; --delay:-0.3s; --cycle:2.7s; --sway:-4px; --rise:41px"></i><i style="--x:73%; --y:21%; --delay:-3.1s; --cycle:2.7s; --sway:-8px; --rise:29px"></i><i class="glint" style="--x:75%; --y:20%; --delay:-2.5s; --cycle:2.9s; --sway:13px; --rise:24px"></i><i style="--x:34%; --y:27%; --delay:-0.9s; --cycle:3.6s; --sway:8px; --rise:38px"></i><i style="--x:9%; --y:24%; --delay:-2.2s; --cycle:2.5s; --sway:-7px; --rise:45px"></i><i style="--x:4%; --y:8%; --delay:-1.9s; --cycle:3.8s; --sway:-9px; --rise:26px"></i><i style="--x:87%; --y:38%; --delay:-2.1s; --cycle:3.7s; --sway:9px; --rise:44px"></i></span></button>
 </div>
 <div class="cards" id="cards"></div>
 <div class="next-scene"><button type="button" class="text-action" id="reset-draws" hidden><i class="glyph rewind" aria-hidden="true"></i>Remettre les six défis en jeu</button><a class="button secondary" href="#debrief"><i class="glyph voices" aria-hidden="true"></i>Passer au débriefing</a></div>

@@ -287,7 +287,11 @@ button.motion-control.secondary {
   line-height: 1.65;
 }
 .rules-mission { max-width: 55ch; margin: 0; }
-.rules-mission strong { color: var(--text); font-weight: 600; }
+.rules-mission strong, .rules-copy strong {
+  color: var(--gold);
+  font-size: 1.1em;
+  font-weight: 700;
+}
 .rules-purpose {
   display: grid;
   grid-template-columns: minmax(13rem, .68fr) minmax(0, 1.32fr);

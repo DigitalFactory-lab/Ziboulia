@@ -831,3 +831,52 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
 
 /* Headings receive focus only to announce each room to screen readers. */
 :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }
+
+/* Violet de Ziboulia : la confiture du conte, en touches seulement.
+   #8c4292 est le violet de la charte Digital Factory ; il colore des surfaces,
+   jamais du texte (contraste trop faible sur le fond sombre). */
+:root {
+  --jam: #8c4292;
+  --jam-light: #c98ad0;
+  --jam-wax: radial-gradient(at 30% 20%, #b56bba, #8c4292 52%, #4f2453 88%);
+}
+
+/* 1. Pendant le conte, l'océan de confiture éclaire la boutique par en dessous. */
+.lamplight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 48% at 38% 112%, #8c429288, transparent 72%),
+    radial-gradient(ellipse 40% 26% at 12% 104%, #b56bba33, transparent 70%);
+  opacity: 0;
+}
+.hero:has(#conte:not([hidden])) .lamplight::before { opacity: 1; }
+.hero:has(#conte:not([hidden])) .lamplight i:nth-child(3n) {
+  background: #efcdf1;
+  box-shadow: 0 0 7px 2px #b56bba99;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lamplight::before { transition: opacity 2.2s ease-in-out; }
+}
+@media (max-width: 680px) {
+  .lamplight::before { bottom: -66.7%; } /* La lueur reste au bas de l'image. */
+}
+
+/* 2. La cire des sceaux : bouton de tirage, dos de carte, étiquette « Attribué ». */
+.seal, .card-stamp {
+  border: 3px double #dcaee0;
+  background: var(--jam-wax);
+  box-shadow: inset 0 0 0 2px #5e2b63, 0 2px 4px #0e1710cc;
+  color: #f8e6f9;
+  text-shadow: 0 -1px 1px #3e1a42;
+}
+
+/* 3. L'Arkane du bandeau : pièce de rêve violette cerclée de laiton. */
+.arkane-coin {
+  background: radial-gradient(at 25% 15%, #dcaee0, #8c4292 60%, #4f2453);
+  border-color: #b8995e;
+  color: #ffe6b3;
+  box-shadow: inset 0 0 0 2px #e8c588, 0 2px 6px #050805;
+  text-shadow: 0 1px 2px #3e1a42;
+}

@@ -22,7 +22,7 @@ Pendant qu’un binôme tourne sa scène au Rapidmooc, le reste du groupe joue s
 
 ## Fin de l’atelier
 
-Sur la page du débriefing, « Fermer la boutique » lance le film de clôture (`assets/fin.mp4`, musique atténuée sur les deux dernières secondes), puis la plaque « Fin » apparaît avec ses scintillements. « Passer » saute le film ; un clic sur la plaque ou la touche Échap ramène au débriefing.
+Sur la page du débriefing, « Fermer la boutique » lance le film de clôture (`assets/fin.mp4`, sans musique : clapotis de l’eau et lumière qui s’éteint, fondu sur la dernière seconde), puis la plaque « Fin » apparaît avec ses scintillements. « Passer » saute le film ; un clic sur la plaque ou la touche Échap ramène au débriefing.
 
 ## Polices
 

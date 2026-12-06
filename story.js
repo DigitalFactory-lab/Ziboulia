@@ -42,10 +42,10 @@ const story = [
   },
   {
     "text": "Un client vient d’entrer.",
-    "start": 59.31
+    "start": 55.25
   },
   {
     "text": "À vous de jouer.",
-    "start": 61.13
+    "start": 57.07
   }
 ];

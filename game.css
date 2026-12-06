@@ -914,3 +914,23 @@ dialog { border: 3px double #aa905f; box-shadow: 0 16px 70px #080c09cc; }
   }
   @keyframes finale-sparks { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Les six défis flottent doucement sur l'étal, chacun à son rythme.
+   L'animation passe par « translate » et « rotate » pour laisser « transform »
+   au survol. Un défi attribué se pose : son mouvement se fige sur place. */
+@media (prefers-reduced-motion: no-preference) {
+  #cards .card {
+    animation: card-float var(--float-time, 6.5s) ease-in-out var(--float-delay, 0s) infinite alternate both;
+  }
+  #cards .card:nth-child(1) { --float-time: 6.2s; --float-delay: -1.3s; --float-tilt: -.35deg; }
+  #cards .card:nth-child(2) { --float-time: 7.4s; --float-delay: -4.6s; --float-tilt: .3deg; }
+  #cards .card:nth-child(3) { --float-time: 5.6s; --float-delay: -2.9s; --float-tilt: .4deg; }
+  #cards .card:nth-child(4) { --float-time: 6.9s; --float-delay: -5.8s; --float-tilt: -.3deg; }
+  #cards .card:nth-child(5) { --float-time: 5.9s; --float-delay: -.4s; --float-tilt: .35deg; }
+  #cards .card:nth-child(6) { --float-time: 7.1s; --float-delay: -3.7s; --float-tilt: -.4deg; }
+  #cards .card.attributed { animation-play-state: paused; }
+  @keyframes card-float {
+    from { translate: 0 2px; rotate: 0deg; }
+    to { translate: 0 -6px; rotate: var(--float-tilt, .3deg); }
+  }
+}

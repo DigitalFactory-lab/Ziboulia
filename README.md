@@ -12,11 +12,11 @@ Chaque défi ouvert pendant la séance, par le tirage ou en cliquant sur sa cart
 
 ## La traversée de Ziboulia (pendant les tournages)
 
-Pendant qu’un binôme tourne sa scène au Rapidmooc, les autres jouent sur le grand écran à un jeu de plateau : « Pendant le tournage : la traversée » sur la page du marché, ou l’adresse `#plateau`.
+Pendant qu’un binôme tourne sa scène au Rapidmooc, le reste du groupe joue sur le grand écran à un jeu de plateau : « Pendant le tournage : la traversée » sur la page du marché, ou l’adresse `#plateau`.
 
-- Chaque binôme prend le pion de son objet ; les défis déjà attribués au marché sont cochés d’office. Le dé désigne l’équipe qui commence.
-- 36 cases du quai au comptoir du marchand. **Étal** : un défi de parole de 30 secondes, le groupe décide s’il est convaincu (+2 cases). **Question** : une question sur le conte (+1 case). **Coup du sort** : une surprise. **Dirigeable** et **toboggan de confiture** : on monte ou on redescend. **Sieste** : on passe un tour.
-- Le bouton caméra d’une équipe la met « au tournage » : ses tours sont passés jusqu’à son retour.
+- Deux grandes équipes, deux pions : les Flocons contre les Allumettes. Le formateur coupe le groupe en deux ; un binôme qui part tourner quitte simplement son équipe et la rejoint à son retour. Le dé désigne l’équipe qui commence.
+- 36 cases du quai au comptoir du marchand. **Étal** : quelqu’un qui n’a pas encore parlé relève un défi de parole de 30 secondes ; l’autre équipe juge et dit pourquoi (+2 cases). **Question** : une question sur le conte (+1 case). **Coup du sort** : une surprise. **Dirigeable** et **toboggan de confiture** : on monte ou on redescend. **Sieste** : on passe un tour.
+- La première équipe au comptoir gagne.
 - La partie est gardée si la page est rechargée. « Nouvelle partie » demande une confirmation. Le son des cartes peut être coupé.
 - Textes des défis, questions et coups du sort : en tête de `plateau.js`.
 

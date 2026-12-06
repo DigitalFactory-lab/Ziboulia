@@ -1,23 +1,22 @@
-// La traversée de Ziboulia : jeu de plateau pour les binômes qui attendent
-// pendant que l'un d'eux tourne sa scène au Rapidmooc.
-// Utilise « challenges », « get », « attributed » et « cardChime » de app.js.
+// La traversée de Ziboulia : jeu de plateau pour le groupe qui attend
+// pendant qu'un binôme tourne sa scène au Rapidmooc.
+// Deux grandes équipes, deux pions : un binôme qui part tourner quitte
+// simplement son équipe le temps de l'enregistrement.
+// Utilise « get » et « cardChime » de app.js.
 
 (() => {
   const last = 36;
   const columns = 9;
   const hop = 240;
-  const storageKey = "ziboulia-plateau";
+  const storageKey = "ziboulia-plateau-equipes";
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+  // Les noms sont au pluriel : les messages s'accordent avec eux.
   const teamsInfo = {
-    flocon: { name: "Le flocon", color: "#9fd3e6" },
-    entonnoir: { name: "L’entonnoir", color: "#d7955a" },
-    confiture: { name: "La confiture", color: "#e8c45e" },
-    girafe: { name: "La girafe", color: "#62b672" },
-    boite: { name: "La boîte", color: "#f1e7cf" },
-    allumette: { name: "L’allumette", color: "#e5603d" }
+    flocon: { name: "Les Flocons", lower: "les Flocons", of: "des Flocons", color: "#9fd3e6" },
+    allumette: { name: "Les Allumettes", lower: "les Allumettes", of: "des Allumettes", color: "#e5603d" }
   };
-  const teamOrder = challenges.map(([image]) => image);
+  const teamOrder = ["flocon", "allumette"];
 
   // Cases spéciales. « up » et « down » emmènent directement à une autre case.
   const squares = {
@@ -41,7 +40,7 @@
   const etals = [
     "Vendez au groupe l’objet le plus proche de vous.",
     "Trouvez trois usages inattendus pour une chaussette orpheline.",
-    "Présentez votre binôme comme la plus belle merveille du marché.",
+    "Présentez votre équipe comme la plus belle merveille du marché.",
     "Convainquez le groupe que le lundi est le meilleur jour de la semaine.",
     "Un client hésite devant un parapluie troué. Rassurez-le.",
     "Donnez une seule bonne raison de passer ses vacances à Ziboulia. Une phrase, pas plus.",
@@ -50,7 +49,7 @@
     "Expliquez à quoi sert un Arkane à quelqu’un qui n’en a jamais vu.",
     "Inventez le slogan de la boutique du marchand.",
     "Défendez l’idée que la confiture de silence est trop bruyante.",
-    "Faites l’éloge de l’équipe de votre choix. C’est elle qui juge si c’est réussi.",
+    "Faites l’éloge de l’équipe adverse. Elle seule juge si c’est réussi.",
     "Racontez le meilleur achat de votre vie.",
     "Décrivez votre petit-déjeuner comme un trésor rare.",
     "Le groupe choisit un objet de la pièce. Vendez-le sans préparation.",
@@ -79,12 +78,12 @@
     { text: "Une taupe voyageuse a creusé sous vos pieds.", effect: "move", value: -2, result: "Reculez de 2 cases." },
     { text: "Vous trouvez un Arkane dans la poussière de rêves.", effect: "again", result: "Rejouez !" },
     { text: "Le flocon de 1987 fond dans votre poche. Vous le cherchez partout.", effect: "skip", result: "Passez votre prochain tour." },
-    { text: "La clochette tinte : tout le marché se presse au comptoir.", effect: "all", value: 1, result: "Toutes les équipes avancent d’une case." },
-    { text: "La marée de confiture monte, sauf sous vos pieds.", effect: "others", value: -1, result: "Les autres équipes reculent d’une case." },
+    { text: "La clochette tinte : tout le marché se presse au comptoir.", effect: "all", value: 1, result: "Les deux équipes avancent d’une case." },
+    { text: "La marée de confiture monte, sauf sous vos pieds.", effect: "others", value: -1, result: "L’autre équipe recule d’une case." },
     { text: "La girafe ninja vous pousse en avant, très discrètement.", effect: "move", value: 2, result: "Avancez de 2 cases." },
     { text: "Le vent de Ziboulia tourne.", effect: "move", value: -3, result: "Reculez de 3 cases." },
     { text: "Le cracheur de feu vous éclaire le chemin.", effect: "move", value: 1, result: "Avancez d’une case." },
-    { text: "Échange de comptoir avec l’équipe juste devant vous.", effect: "swap", result: "Vous prenez sa place, elle prend la vôtre." },
+    { text: "Échange de comptoir avec l’autre équipe.", effect: "swap", result: "Si elle est devant vous, vous prenez sa place et elle prend la vôtre." },
     { text: "Un client paie en éclats de rire. Faites rire le groupe !", effect: "move", value: 2, result: "Avancez de 2 cases." },
     { text: "Vous vous arrêtez pour écouter le conte du marchand.", effect: "move", value: -1, result: "Reculez d’une case." }
   ];
@@ -95,7 +94,6 @@
   const pawnLayer = get("plateau-pawns");
   const setup = get("plateau-setup");
   const game = get("plateau-game");
-  const choice = get("plateau-choice");
   const startButton = get("plateau-start");
   const rollButton = get("plateau-roll");
   const die = get("plateau-die");
@@ -111,7 +109,6 @@
 
   let state = load();
   let busy = false;
-  let picked = new Set();
 
   const sleep = ms => new Promise(resolve => setTimeout(resolve, lessMotion.matches ? 0 : ms));
   const shuffled = length => {
@@ -130,7 +127,7 @@
     } catch {
       // Une sauvegarde illisible repart d'une partie neuve.
     }
-    return { teams: [], turn: 0, finished: 0, decks: {}, sound: true };
+    return { teams: [], turn: 0, winner: "", decks: {}, sound: true };
   }
 
   function save() {
@@ -222,9 +219,8 @@
         pawn.classList.toggle("no-glide", !animate);
         pawn.style.left = `${spot.x + Math.cos(angle) * spread}px`;
         pawn.style.top = `${spot.y + Math.sin(angle) * spread}px`;
-        pawn.classList.toggle("is-away", team.away);
-        pawn.classList.toggle("is-current", team === current() && !team.finishedRank);
-        pawn.classList.toggle("is-finished", Boolean(team.finishedRank));
+        pawn.classList.toggle("is-current", team === current() && !state.winner);
+        pawn.classList.toggle("is-finished", team.id === state.winner);
       });
     }
   }
@@ -235,8 +231,8 @@
     return state.teams[state.turn];
   }
 
-  function playing(team) {
-    return !team.finishedRank;
+  function other(team) {
+    return state.teams.find(each => each !== team);
   }
 
   async function walk(team, steps, flying = false) {
@@ -276,25 +272,25 @@
   }
 
   async function playTurn() {
-    if (busy || !state.teams.length) return;
+    if (busy || !state.teams.length || state.winner) return;
     const team = current();
-    if (!team || !playing(team) || team.away) return nextTurn();
     busy = true;
     rollButton.disabled = true;
     const name = teamsInfo[team.id].name;
     const face = await rollDie();
-    say(`${name} fait ${face}.`);
+    say(`${name} font ${face}.`);
     await walk(team, face);
     let again = false;
     if (team.pos >= last) {
-      await reachCounter(team);
+      reachCounter(team);
     } else {
       again = await resolve(team);
     }
     save();
     busy = false;
-    if (again && playing(team)) {
-      say(`${name} rejoue.`);
+    if (state.winner) return endGame();
+    if (again) {
+      say(`${name} rejouent.`);
       updatePanel();
     } else {
       nextTurn();
@@ -302,59 +298,41 @@
     if (!rollButton.disabled) rollButton.focus({ preventScroll: true });
   }
 
+  // Une équipe qui passe son tour laisse l'autre rejouer.
   function nextTurn() {
-    const active = state.teams.filter(team => playing(team));
-    if (active.length <= 1 && state.finished > 0) return endGame();
-    for (let tries = 0; tries < state.teams.length * 2; tries++) {
+    state.turn = (state.turn + 1) % state.teams.length;
+    const team = current();
+    if (team.skip > 0) {
+      team.skip -= 1;
+      say(`${teamsInfo[team.id].name} passent leur tour.`);
       state.turn = (state.turn + 1) % state.teams.length;
-      const team = current();
-      if (!playing(team) || team.away) continue;
-      if (team.skip > 0) {
-        team.skip -= 1;
-        say(`${teamsInfo[team.id].name} passe son tour.`);
-        continue;
-      }
-      break;
     }
     save();
     updatePanel();
   }
 
-  async function reachCounter(team) {
-    state.finished += 1;
-    team.finishedRank = state.finished;
+  // La première équipe au comptoir gagne : la partie s'arrête là.
+  function reachCounter(team) {
+    state.winner = team.id;
     team.pos = last;
     placePawns();
-    const name = teamsInfo[team.id].name;
-    say(`${name} atteint le comptoir !`);
+    say(`${teamsInfo[team.id].name} atteignent le comptoir !`);
     if (state.sound) {
       fanfare.currentTime = 0;
       fanfare.play().catch(() => {});
     }
-    const others = state.teams.filter(other => playing(other)).length;
-    await showCard({
-      kind: team.finishedRank === 1 ? "Victoire" : `${team.finishedRank}ᵉ place`,
-      icon: "g-crown",
-      tone: "finish",
-      title: team.finishedRank === 1 ? `${name} atteint le comptoir en premier !` : `${name} atteint le comptoir.`,
-      text: team.finishedRank === 1
-        ? "Le marchand lui remet la clé de la boutique."
-        : "Le marchand lui sert une tasse de confiture de silence.",
-      actions: [{ id: "ok", label: others > 1 ? "Continuer pour les places suivantes" : "Voir le classement", primary: true }]
-    });
   }
 
   async function endGame() {
     updatePanel();
-    const ranking = [...state.teams].sort((a, b) => (a.finishedRank || 99) - (b.finishedRank || 99) || b.pos - a.pos);
-    rollButton.disabled = true;
-    say("La traversée est terminée.");
+    const winner = state.teams.find(team => team.id === state.winner);
+    const loser = other(winner);
     const choiceMade = await showCard({
-      kind: "Fin de la traversée",
-      icon: "g-trophy",
+      kind: "Victoire",
+      icon: "g-crown",
       tone: "finish",
-      title: "Le classement",
-      list: ranking.map((team, index) => `${index + 1}. ${teamsInfo[team.id].name}`),
+      title: `${teamsInfo[winner.id].name} atteignent le comptoir en premier !`,
+      text: `Le marchand leur remet la clé de la boutique. ${teamsInfo[loser.id].name} repartent avec une tasse de confiture de silence.`,
       actions: [{ id: "new", label: "Nouvelle partie", primary: true }, { id: "stay", label: "Regarder le plateau" }]
     });
     if (choiceMade === "new") resetGame();
@@ -370,11 +348,11 @@
       await showCard({
         kind: kinds[info.type].label, icon: kinds[info.type].icon, tone: info.type,
         title: info.type === "up" ? "Un dirigeable passe au-dessus du quai !" : "Toboggan de confiture !",
-        text: info.type === "up" ? `${name} monte à bord jusqu’à la case ${info.to}.` : `${name} glisse jusqu’à la case ${info.to}.`,
+        text: info.type === "up" ? `${name} montent à bord jusqu’à la case ${info.to}.` : `${name} glissent jusqu’à la case ${info.to}.`,
         actions: [{ id: "ok", label: info.type === "up" ? "Embarquer" : "Glisser", primary: true }]
       });
       await walk(team, info.to - team.pos, true);
-      say(`${name} arrive case ${team.pos}.`);
+      say(`${name} arrivent case ${team.pos}.`);
       return false;
     }
     if (info.type === "nap") {
@@ -382,7 +360,7 @@
       await showCard({
         kind: "Sieste", icon: "g-bed", tone: "nap",
         title: "La sieste du marchand",
-        text: `Le marchand dort dans son fauteuil. ${name} attend son réveil : passez votre prochain tour.`,
+        text: `Le marchand dort dans son fauteuil. ${name} attendent son réveil : passez votre prochain tour.`,
         actions: [{ id: "ok", label: "Chut…", primary: true }]
       });
       return false;
@@ -392,7 +370,7 @@
       const verdict = await showCard({
         kind: `Étal · ${name}`, icon: "voices", tone: "etal",
         title: text,
-        text: `${name} a 30 secondes pour convaincre. Le groupe décide.`,
+        text: `Quelqu’un ${teamsInfo[team.id].of} qui n’a pas encore parlé relève le défi : 30 secondes. ${teamsInfo[other(team).id].name} jugent, et disent pourquoi.`,
         timer: 30,
         actions: [
           { id: "yes", label: "Convaincant ! Avancez de 2", primary: true },
@@ -400,10 +378,10 @@
         ]
       });
       if (verdict === "yes") {
-        say(`${name} a convaincu le marché : 2 cases de plus.`);
+        say(`${name} ont convaincu le marché : 2 cases de plus.`);
         await moveBy(team, 2);
       } else {
-        say(`${name} reste sur place.`);
+        say(`${name} restent sur place.`);
       }
       return false;
     }
@@ -412,7 +390,7 @@
       const verdict = await showCard({
         kind: `Question · ${name}`, icon: "g-question", tone: "question",
         title: question,
-        text: "Les autres équipes peuvent souffler… mais pas trop fort.",
+        text: "L’équipe se concerte, puis une seule voix répond.",
         answer,
         actions: [
           { id: "yes", label: "Bonne réponse : avancez d’une case", primary: true },
@@ -442,7 +420,7 @@
     if (team.pos >= last) return reachCounter(team);
     const info = squares[team.pos];
     if (info?.to) {
-      say(`${teamsInfo[team.id].name} prend ${info.type === "up" ? "le dirigeable" : "le toboggan"} jusqu’à la case ${info.to}.`);
+      say(`${teamsInfo[team.id].name} prennent ${info.type === "up" ? "le dirigeable" : "le toboggan"} jusqu’à la case ${info.to}.`);
       await sleep(350);
       await walk(team, info.to - team.pos, true);
     }
@@ -454,24 +432,22 @@
     if (fate.effect === "again") return true;
     if (fate.effect === "skip") team.skip = (team.skip || 0) + 1;
     if (fate.effect === "all" || fate.effect === "others") {
-      for (const other of state.teams) {
-        if (!playing(other) || (fate.effect === "others" && other === team)) continue;
-        other.pos = Math.min(last - 1, Math.max(1, other.pos + fate.value));
+      for (const each of state.teams) {
+        if (fate.effect === "others" && each === team) continue;
+        each.pos = Math.min(last - 1, Math.max(1, each.pos + fate.value));
       }
       placePawns();
       await sleep(500);
     }
     if (fate.effect === "swap") {
-      const ahead = state.teams
-        .filter(other => other !== team && playing(other) && other.pos > team.pos)
-        .sort((a, b) => a.pos - b.pos)[0];
-      if (ahead) {
-        [ahead.pos, team.pos] = [team.pos, ahead.pos];
+      const rival = other(team);
+      if (rival.pos > team.pos) {
+        [rival.pos, team.pos] = [team.pos, rival.pos];
         placePawns();
-        say(`${name} échange sa place avec ${teamsInfo[ahead.id].name}.`);
+        say(`${name} échangent leur place avec ${teamsInfo[rival.id].lower}.`);
         await sleep(600);
       } else {
-        say(`Personne devant ${name} : le marchand lui offre une case.`);
+        say(`${name} sont déjà devant : le marchand leur offre une case.`);
         await moveBy(team, 1);
       }
     }
@@ -483,7 +459,7 @@
   let settle = null;
   let countdown = 0;
 
-  function showCard({ kind, icon, tone, title, text = "", answer = "", timer = 0, list = null, rules = null, actions }) {
+  function showCard({ kind, icon, tone, title, text = "", answer = "", timer = 0, rules = null, actions }) {
     return new Promise(done => {
       settle = done;
       card.className = `plateau-card tone-${tone}`;
@@ -497,15 +473,6 @@
         rulesList.className = "plateau-card-rules";
         rulesList.innerHTML = rules;
         body.append(rulesList);
-      } else if (list) {
-        const ranking = document.createElement("ol");
-        ranking.className = "plateau-ranking";
-        for (const line of list) {
-          const item = document.createElement("li");
-          item.textContent = line.replace(/^\d+\.\s/, "");
-          ranking.append(item);
-        }
-        body.append(ranking);
       } else {
         body.textContent = text;
       }
@@ -592,19 +559,16 @@
     panel.classList.toggle("is-playing", started);
     howto.hidden = started;
     helpButton.hidden = !started;
-    if (!started) return renderChoice();
-    const team = current();
+    if (!started) return;
+    const team = state.winner ? state.teams.find(each => each.id === state.winner) : current();
     const info = teamsInfo[team.id];
+    get("plateau-now-label").textContent = state.winner ? "Victoire" : "À vous de jouer";
     get("plateau-now-name").textContent = info.name;
     const mini = get("plateau-now-pawn");
     mini.style.backgroundImage = `url("assets/pions/${team.id}.webp")`;
     mini.style.setProperty("--ring", info.color);
-    const over = state.teams.filter(other => playing(other)).length <= 1 && state.finished > 0;
-    const everyoneAway = state.teams.every(other => !playing(other) || other.away);
-    rollButton.disabled = busy || over || everyoneAway || team.away;
-    const allAwayMessage = "Toutes les équipes sont au tournage.";
-    if (everyoneAway && !over) say(allAwayMessage);
-    else if (statusLine.textContent === allAwayMessage) say(`${info.name}, à vous de lancer le dé.`);
+    rollButton.disabled = busy || Boolean(state.winner);
+    if (state.winner && !busy) say(`${info.name} ont gagné la traversée.`);
     teamList.replaceChildren(...state.teams.map(renderTeam));
     placePawns();
   }
@@ -613,89 +577,50 @@
     const info = teamsInfo[team.id];
     const item = document.createElement("li");
     item.className = "plateau-team";
-    item.classList.toggle("is-current", team === current() && playing(team));
-    item.classList.toggle("is-away", team.away);
+    item.classList.toggle("is-current", team === current() && !state.winner);
+    item.classList.toggle("is-winner", team.id === state.winner);
+    item.style.setProperty("--ring", info.color);
     const mini = document.createElement("span");
     mini.className = "plateau-pawn-mini";
     mini.style.backgroundImage = `url("assets/pions/${team.id}.webp")`;
-    mini.style.setProperty("--ring", info.color);
     mini.setAttribute("aria-hidden", "true");
+    const body = document.createElement("span");
+    body.className = "plateau-team-body";
     const name = document.createElement("span");
     name.className = "plateau-team-name";
     name.textContent = info.name;
+    const track = document.createElement("span");
+    track.className = "plateau-team-track";
+    track.setAttribute("aria-hidden", "true");
+    track.style.setProperty("--progress", `${((team.pos - 1) / (last - 1)) * 100}%`);
+    body.append(name, track);
     const where = document.createElement("span");
     where.className = "plateau-team-where";
-    where.textContent = team.finishedRank ? `${team.finishedRank === 1 ? "1ʳᵉ" : team.finishedRank + "ᵉ"} au comptoir`
-      : team.away ? "Au tournage" : `Case ${team.pos}${team.skip ? " · passe un tour" : ""}`;
-    item.append(mini, name, where);
-    if (!team.finishedRank) {
-      const away = document.createElement("button");
-      away.type = "button";
-      away.className = "plateau-away";
-      away.setAttribute("aria-pressed", String(Boolean(team.away)));
-      away.setAttribute("aria-label", `${info.name} : ${team.away ? "revient du tournage" : "part au tournage"}`);
-      away.title = team.away ? "Revenu du tournage" : "Part au tournage";
-      away.innerHTML = '<i class="glyph g-video" aria-hidden="true"></i>';
-      away.addEventListener("click", () => {
-        team.away = !team.away;
-        save();
-        if (!busy && (current().away || !playing(current()))) nextTurn();
-        else updatePanel();
-      });
-      item.append(away);
-    }
+    where.textContent = team.id === state.winner ? "Au comptoir"
+      : `Case ${team.pos}${team.skip ? " · passe un tour" : ""}`;
+    item.append(mini, body, where);
     return item;
   }
 
-  function renderChoice() {
-    if (!choice.children.length) {
-      for (const id of teamOrder) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "plateau-pick";
-        button.dataset.team = id;
-        button.style.setProperty("--ring", teamsInfo[id].color);
-        button.innerHTML = `<span class="plateau-pawn-mini" style="background-image:url('assets/pions/${id}.webp')" aria-hidden="true"></span><span>${teamsInfo[id].name}</span>`;
-        button.addEventListener("click", () => {
-          if (picked.has(id)) picked.delete(id);
-          else picked.add(id);
-          renderChoice();
-        });
-        choice.append(button);
-      }
-    }
-    // Les défis déjà attribués au marché donnent les équipes en jeu.
-    if (!picked.size && typeof attributed !== "undefined") {
-      for (const index of attributed) picked.add(challenges[index][0]);
-    }
-    choice.querySelectorAll(".plateau-pick").forEach(button => {
-      button.setAttribute("aria-pressed", String(picked.has(button.dataset.team)));
-    });
-    startButton.disabled = picked.size < 2;
-    startButton.lastElementChild.textContent = picked.size < 2 ? "Choisissez au moins 2 équipes" : "Commencer la traversée";
-  }
-
   function startGame() {
-    const ids = teamOrder.filter(id => picked.has(id));
     state = {
-      teams: ids.map(id => ({ id, pos: 1, away: false, skip: 0, finishedRank: 0 })),
-      turn: Math.floor(Math.random() * ids.length),
-      finished: 0,
+      teams: teamOrder.map(id => ({ id, pos: 1, skip: 0 })),
+      turn: Math.floor(Math.random() * teamOrder.length),
+      winner: "",
       decks: {},
       sound: state.sound
     };
     save();
     pawnLayer.replaceChildren();
     die.dataset.face = 1;
-    say(`Le dé désigne ${teamsInfo[current().id].name} pour commencer.`);
+    say(`Le dé désigne ${teamsInfo[current().id].lower} pour commencer.`);
     updatePanel();
     placePawns(false);
     rollButton.focus({ preventScroll: true });
   }
 
   function resetGame() {
-    picked = new Set(state.teams.map(team => team.id));
-    state = { teams: [], turn: 0, finished: 0, decks: {}, sound: state.sound };
+    state = { teams: [], turn: 0, winner: "", decks: {}, sound: state.sound };
     save();
     pawnLayer.replaceChildren();
     say("");
@@ -749,10 +674,7 @@
   updatePanel();
   new ResizeObserver(drawLines).observe(board);
   window.addEventListener("hashchange", () => {
-    if (location.hash === "#plateau") {
-      renderChoice();
-      requestAnimationFrame(drawLines);
-    }
+    if (location.hash === "#plateau") requestAnimationFrame(drawLines);
   });
   if (location.hash === "#plateau") requestAnimationFrame(drawLines);
 })();

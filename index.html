@@ -10,10 +10,10 @@
 <link rel="preload" href="assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=polices-locales">
 <link rel="stylesheet" href="game.css?v=boutons-scintillants">
-<link rel="stylesheet" href="plateau.css?v=8">
+<link rel="stylesheet" href="plateau.css?v=9">
 <script src="story.js?v=mots-surlignes" defer></script>
 <script src="app.js?v=boutons-scintillants" defer></script>
-<script src="plateau.js?v=2" defer></script>
+<script src="plateau.js?v=3" defer></script>
 </head>
 <body class="at-door">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -174,16 +174,19 @@
   <p class="eyebrow">Pendant le tournage</p>
   <h2 id="plateau-title" tabindex="-1">La traversée <em>de Ziboulia</em></h2>
   <div id="plateau-setup">
-    <p class="plateau-lead">Chaque binôme prend le pion de son objet. Le premier arrivé au comptoir du marchand gagne.</p>
-    <p class="plateau-ask" id="plateau-ask">Qui joue ?</p>
-    <div class="plateau-choice" id="plateau-choice" role="group" aria-labelledby="plateau-ask"></div>
-    <button type="button" class="sealed-card plateau-go" id="plateau-start" disabled><span class="seal" aria-hidden="true">Z</span><span>Commencer la traversée</span></button>
+    <p class="plateau-lead">Coupez le groupe en deux équipes. La première arrivée au comptoir du marchand gagne.</p>
+    <div class="plateau-sides">
+      <p class="plateau-side" style="--ring:#9fd3e6"><span class="plateau-pawn-mini" style="background-image:url('assets/pions/flocon.webp')" aria-hidden="true"></span><span>Les Flocons</span></p>
+      <span class="plateau-versus">contre</span>
+      <p class="plateau-side" style="--ring:#e5603d"><span class="plateau-pawn-mini" style="background-image:url('assets/pions/allumette.webp')" aria-hidden="true"></span><span>Les Allumettes</span></p>
+    </div>
+    <button type="button" class="sealed-card plateau-go" id="plateau-start"><span class="seal" aria-hidden="true">Z</span><span>Commencer la traversée</span></button>
   </div>
   <div id="plateau-game" hidden>
     <div class="plateau-turn-box">
       <div class="plateau-now">
         <span class="plateau-pawn-mini" id="plateau-now-pawn" aria-hidden="true"></span>
-        <p><span class="plateau-now-label">À vous de jouer</span><strong id="plateau-now-name"></strong></p>
+        <p><span class="plateau-now-label" id="plateau-now-label">À vous de jouer</span><strong id="plateau-now-name"></strong></p>
       </div>
       <div class="plateau-dice-row">
         <div class="plateau-die" id="plateau-die" data-face="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -197,12 +200,12 @@
   <details class="plateau-howto" id="plateau-howto">
     <summary>Comment jouer ?</summary>
     <ul id="plateau-rules">
-      <li>Lancez le dé chacun votre tour et avancez votre pion.</li>
-      <li><b>Étal</b> : 30 secondes pour convaincre. Si le groupe est convaincu, avancez de 2 cases.</li>
+      <li>Deux équipes, deux pions. Lancez le dé chacune votre tour.</li>
+      <li><b>Étal</b> : quelqu’un qui n’a pas encore parlé a 30 secondes pour convaincre. Si l’autre équipe est convaincue, avancez de 2 cases.</li>
       <li><b>Question</b> : une question sur le conte. Bonne réponse : avancez d’une case.</li>
-      <li><b>Coup du sort</b> : une surprise, bonne ou mauvaise.</li>
+      <li><b>Coup du sort</b> : une surprise, bonne ou mauvaise. <b>Sieste</b> : passez un tour.</li>
       <li><b>Dirigeable</b> : il vous emmène plus loin. <b>Toboggan de confiture</b> : vous glissez en arrière.</li>
-      <li>Un binôme part au tournage ? Touchez sa caméra dans la liste : ses tours sont passés jusqu’à son retour.</li>
+      <li>Un binôme part tourner ? Il quitte son équipe le temps de l’enregistrement et la rejoint à son retour.</li>
     </ul>
   </details>
   <div class="plateau-tools">

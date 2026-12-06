@@ -128,8 +128,7 @@
 .plateau-pawns.flying .plateau-pawn { transition-duration: .9s; transition-timing-function: cubic-bezier(.45, 0, .2, 1); }
 .plateau-pawn.no-glide { transition: none; }
 .plateau-pawn.is-current { z-index: 2; box-shadow: 0 0 0 2px #0b110d, 0 0 0 6px color-mix(in srgb, var(--ring) 45%, transparent), 0 7px 16px #000c; }
-.plateau-pawn.is-away { opacity: .4; filter: grayscale(.8); }
-.plateau-pawn.is-away::after, .plateau-pawn.is-finished::after {
+.plateau-pawn.is-finished::after {
   position: absolute;
   right: -.35rem;
   bottom: -.25rem;
@@ -143,7 +142,6 @@
   color: var(--ring);
   font: .72rem/1 "Game Icons";
 }
-.plateau-pawn.is-away::after { content: "\f03d"; }
 .plateau-pawn.is-finished::after { content: "\f521"; color: #f2d28f; }
 
 /* ----- Panneau ----- */
@@ -163,24 +161,24 @@
 .plateau-panel h2 em { color: var(--gold); font-weight: 500; }
 .plateau-panel h2:focus { outline: none; }
 .plateau-lead { margin: 0; color: var(--muted); }
-.plateau-ask { margin: .3rem 0 0; font: 600 1.25rem var(--serif); color: var(--gold); }
-.plateau-choice { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
-button.plateau-pick {
-  justify-content: flex-start;
-  gap: .6rem;
-  padding: .45rem .6rem;
-  border: 1px solid #5f5238;
-  background: #141d16;
-  color: var(--text);
-  font: 600 1rem var(--serif);
-  text-align: left;
-}
-button.plateau-pick[aria-pressed="true"] {
-  border-color: var(--ring);
+.plateau-sides { display: grid; gap: .5rem; justify-items: stretch; }
+.plateau-side {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin: 0;
+  padding: .6rem .8rem;
+  border: 1px solid var(--ring);
+  border-radius: .6rem;
   background: linear-gradient(120deg, #2c3f31, #1a281e);
-  box-shadow: inset 0 0 0 1px var(--ring);
+  font: 600 1.35rem var(--serif);
 }
-button.plateau-pick[aria-pressed="false"] .plateau-pawn-mini { filter: grayscale(.85) brightness(.7); }
+.plateau-side .plateau-pawn-mini { width: 3rem; }
+.plateau-versus {
+  justify-self: center;
+  font: italic 500 1.05rem var(--serif);
+  color: var(--gold);
+}
 .plateau-pawn-mini {
   flex: none;
   width: 2.4rem;
@@ -235,20 +233,26 @@ button.plateau-pick[aria-pressed="false"] .plateau-pawn-mini { filter: grayscale
   background: #0f1712aa;
 }
 .plateau-team.is-current { border-color: #c9a86a; background: #26372bcc; }
-.plateau-team.is-away { opacity: .6; }
+.plateau-team.is-winner { border-color: #f2d28f; background: #3a3520cc; }
 .plateau-team-name { font: 600 1.1rem var(--serif); }
 .plateau-team-where { font-size: .92rem; color: var(--muted); }
-button.plateau-away {
-  min-height: 40px;
-  width: 40px;
-  padding: 0;
-  border: 1px solid #6e5f42;
-  border-radius: 50%;
-  background: #141d16;
-  color: #c9b68d;
-  font-size: 1rem;
+.plateau-team-body { display: grid; gap: .35rem; min-width: 0; }
+.plateau-team-track {
+  position: relative;
+  height: .4rem;
+  border-radius: 1rem;
+  background: #2a3328;
+  overflow: hidden;
 }
-button.plateau-away[aria-pressed="true"] { border-color: #ef8c65; background: #5a2a1d; color: #ffd8c4; }
+.plateau-team-track::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--progress, 0%);
+  border-radius: inherit;
+  background: var(--ring);
+  transition: width .4s ease;
+}
 
 .plateau-howto { margin-top: auto; padding: .6rem 0 0; font-size: .95rem; }
 .plateau-howto ul { margin: .6rem 0 0; padding-left: 1.1rem; color: var(--muted); }
@@ -306,9 +310,6 @@ dialog.plateau-card {
 .plateau-card-timer.is-over { font-size: clamp(1.8rem, 3vw, 2.6rem); color: #ef8c65; }
 .plateau-card-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
 .plateau-card-actions button { gap: .55rem; padding: .95rem 1.3rem; font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
-.plateau-ranking { margin: .4rem auto 0; padding: 0; max-width: 24rem; list-style: none; counter-reset: rang; text-align: left; }
-.plateau-ranking li { counter-increment: rang; padding: .35rem 0; border-bottom: 1px solid #5b5038; font: 600 clamp(1.3rem, 2vw, 1.8rem) var(--serif); }
-.plateau-ranking li::before { content: counter(rang) ". "; color: var(--gold); }
 .plateau-card-sparks { display: none; }
 .plateau-card.tone-finish .plateau-card-sparks { display: block; }
 
@@ -328,8 +329,6 @@ dialog.plateau-card {
   .plateau-square { border-radius: .45rem; }
   .plateau-square .glyph { font-size: 1.05rem; margin-top: .5rem; }
 }
-button.plateau-pick, button.plateau-away { box-shadow: none; }
-button.plateau-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ring); }
 
 /* ----- Mise en page du panneau (révision) -----
    Marge de sécurité à droite pour les projecteurs qui rognent les bords,
@@ -379,15 +378,14 @@ button.plateau-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--rin
 }
 .plateau-teams { grid-template-columns: 1fr; gap: .4rem; }
 .plateau-team {
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto 1fr auto;
   grid-template-areas: none;
-  gap: .75rem;
-  padding: .3rem .45rem .3rem .4rem;
+  gap: .85rem;
+  padding: .5rem .7rem .5rem .5rem;
 }
-.plateau-team .plateau-pawn-mini { width: 2.1rem; }
-.plateau-team-name { font-size: 1.05rem; line-height: 1.2; white-space: nowrap; }
-.plateau-team-where { font-size: .88rem; white-space: nowrap; }
-button.plateau-away { min-height: 34px; width: 34px; font-size: .9rem; }
+.plateau-team .plateau-pawn-mini { width: 2.6rem; }
+.plateau-team-name { font-size: 1.15rem; line-height: 1.2; white-space: nowrap; }
+.plateau-team-where { font-size: .92rem; white-space: nowrap; }
 .plateau-panel.is-playing .plateau-back { display: none; }
 
 .plateau-howto { margin-top: auto; padding-top: .3rem; }
@@ -434,10 +432,11 @@ button.plateau-away { min-height: 34px; width: 34px; font-size: .9rem; }
   }
 }
 @media (max-height: 860px) and (min-width: 901px) {
-  .plateau-teams { gap: .3rem; }
-  .plateau-team { padding-block: .2rem; }
-  .plateau-team .plateau-pawn-mini { width: 1.9rem; }
-  button.plateau-away { min-height: 30px; width: 30px; font-size: .82rem; }
+  .plateau-teams { gap: .35rem; }
+  .plateau-team { padding-block: .35rem; }
+  .plateau-team .plateau-pawn-mini { width: 2.3rem; }
+  .plateau-side { padding-block: .45rem; font-size: 1.2rem; }
+  .plateau-side .plateau-pawn-mini { width: 2.6rem; }
 }
 @media (max-height: 740px) and (min-width: 901px) {
   .plateau { padding-block: .6rem; }
@@ -454,10 +453,17 @@ button.plateau-away { min-height: 34px; width: 34px; font-size: .9rem; }
 .plateau-go > span:last-child { white-space: nowrap; }
 /* Grands écrans (projection) : la liste des équipes profite de la hauteur. */
 @media (min-height: 900px) and (min-width: 901px) {
-  .plateau-teams { gap: .6rem; }
-  .plateau-team { padding-block: .5rem; }
-  .plateau-team .plateau-pawn-mini { width: 2.6rem; }
-  .plateau-team-name { font-size: 1.2rem; }
-  .plateau-team-where { font-size: .95rem; }
-  button.plateau-away { min-height: 38px; width: 38px; }
+  .plateau-teams { gap: .7rem; }
+  .plateau-team { padding-block: .7rem; }
+  .plateau-team .plateau-pawn-mini { width: 3.1rem; }
+  .plateau-team-name { font-size: 1.3rem; }
+  .plateau-team-where { font-size: 1rem; }
+  .plateau-team-track { height: .5rem; }
 }
+
+/* Téléphone et tablette en portrait : plateau puis panneau, l'un sous l'autre. */
+@media (max-width: 900px) {
+  .plateau { grid-template-columns: 1fr; }
+}
+#plateau-setup { display: grid; gap: clamp(.8rem, 2vh, 1.3rem); }
+#plateau-setup[hidden] { display: none; }

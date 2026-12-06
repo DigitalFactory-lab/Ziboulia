@@ -1,10 +1,18 @@
 # Marchand de l’inimaginable
 
-Support d’atelier d’argumentation orale pour la Digital Factory. Ouvrir `index.html` dans un navigateur récent pour utiliser le site. Le prologue audio et les illustrations sont inclus. La police web bénéficie d’une connexion internet et le site dispose de polices de secours.
+Support d’atelier d’argumentation orale pour la Digital Factory. Ouvrir `index.html` dans un navigateur récent pour utiliser le site. Le prologue audio, les illustrations et les polices sont inclus.
 
 ## Coup du sort
 
-Quand tous les groupes ont tiré leur défi, le formateur appuie sur « Les étals du royaume », juste au-dessus de « Les six défis ». Le tonnerre retentit. Pendant que le titre « Coup du sort » reste affiché, le formateur invite les stagiaires à piocher dans le paquet physique. Un appui sur l’écran ou la touche Échap ramène au marché.
+Quand tous les groupes ont tiré leur défi, le formateur appuie sur la touche **T** depuis le marché, ou sur « Les étals du royaume », juste au-dessus de « Les six défis ». Le tonnerre retentit. Pendant que le titre « Coup du sort » reste affiché, le formateur invite les stagiaires à piocher dans le paquet physique. Un appui sur l’écran ou la touche Échap ramène au marché.
+
+## Tirage des défis
+
+Chaque défi ouvert pendant la séance, par le tirage ou en cliquant sur sa carte, reçoit l’étiquette « Attribué ». « Tirer un défi » ne pioche que parmi les défis restants, ce qui évite de donner le même objet à deux groupes. Le lien « Remettre les six défis en jeu », sous les cartes, efface les étiquettes avant une nouvelle séance. Les étiquettes résistent à un rechargement de la page et repartent à zéro dans un nouvel onglet.
+
+## Polices
+
+DM Sans et Playfair Display sont hébergées dans `assets/fonts` (licence SIL Open Font License 1.1, textes joints). Le site garde donc son apparence sur un réseau qui bloque Google Fonts.
 
 ## GitHub Pages
 

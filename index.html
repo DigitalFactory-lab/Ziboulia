@@ -6,10 +6,12 @@
 <meta name="theme-color" content="#141b15">
 <meta name="description" content="Un atelier de prise de parole au Royaume de Ziboulia.">
 <title>Marchand de l’inimaginable · Atelier Digital Factory</title>
-<link rel="stylesheet" href="style.css?v=regles">
-<link rel="stylesheet" href="game.css?v=regles-visionnage">
+<link rel="preload" href="assets/fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=polices-locales">
+<link rel="stylesheet" href="game.css?v=tirage-mission">
 <script src="story.js?v=voix-1987-deux-tintements" defer></script>
-<script src="app.js?v=sort-ambre" defer></script>
+<script src="app.js?v=tirage-raccourci" defer></script>
 </head>
 <body class="at-door">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -149,7 +151,7 @@
 <div class="next-scene"><a class="button secondary" href="#marche"><i class="glyph key" aria-hidden="true"></i>Entrer au marché</a></div>
 </section>
 <section class="section" id="marche">
-<div class="market-heading"><div><p class="eyebrow"><button id="fate-trigger" type="button" aria-label="Les étals du royaume · Déclencher le coup du sort" aria-haspopup="dialog" aria-controls="fate">Les étals du royaume</button></p><h2 tabindex="-1">Les six défis</h2>
+<div class="market-heading"><div><p class="eyebrow"><button id="fate-trigger" type="button" aria-label="Les étals du royaume · Déclencher le coup du sort" aria-keyshortcuts="T" aria-haspopup="dialog" aria-controls="fate">Les étals du royaume</button></p><h2 tabindex="-1">Les six défis</h2>
 <p class="intro">Choisissez une situation ou tirez une carte au hasard. Chaque objet vous invite à essayer une façon différente de convaincre.</p>
 </div>
 <button type="button" class="sealed-card" id="draw" aria-haspopup="dialog">
@@ -158,7 +160,7 @@
 <button type="button" class="secondary prep-launch" aria-haspopup="dialog"><i class="glyph clock-icon" aria-hidden="true"></i>Afficher le décompte · 10 min</button>
 </div>
 <div class="cards" id="cards"></div>
-<div class="next-scene"><a class="button secondary" href="#debrief"><i class="glyph voices" aria-hidden="true"></i>Passer au débriefing</a></div>
+<div class="next-scene"><button type="button" class="text-action" id="reset-draws" hidden><i class="glyph rewind" aria-hidden="true"></i>Remettre les six défis en jeu</button><a class="button secondary" href="#debrief"><i class="glyph voices" aria-hidden="true"></i>Passer au débriefing</a></div>
 </section>
 <section class="section" id="debrief">
 <p class="eyebrow">Débriefing collectif</p>

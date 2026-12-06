@@ -17,7 +17,47 @@ const timerStart = get("start");
 const startLabel = timerStart.querySelector("span");
 const startIcon = timerStart.querySelector(".glyph");
 const watchFace = document.querySelector(".watch-face");
-let previousDraw = -1;
+const drawButton = get("draw");
+const drawLabel = drawButton.lastElementChild;
+const resetDraws = get("reset-draws");
+// Bump a version when an illustration file changes so browsers fetch the new one.
+const artVersions = { flocon: "plaque-1987" };
+
+// A challenge opened during the session belongs to a group: the draw skips it.
+// The list survives a reload of the tab and starts empty in a new tab.
+const drawStorageKey = "ziboulia-defis-attribues";
+const attributed = new Set(readAttributed());
+
+function readAttributed() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(drawStorageKey) || "[]");
+    return Array.isArray(saved)
+      ? saved.filter(index => Number.isInteger(index) && index >= 0 && index < challenges.length)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveAttributed() {
+  try {
+    sessionStorage.setItem(drawStorageKey, JSON.stringify([...attributed]));
+  } catch {
+    // Without storage the marks still last until the page is reloaded.
+  }
+}
+
+function updateMarket() {
+  cards.querySelectorAll(".card").forEach((card, index) => {
+    const taken = attributed.has(index);
+    card.classList.toggle("attributed", taken);
+    card.querySelector(".card-stamp").hidden = !taken;
+  });
+  const allTaken = attributed.size === challenges.length;
+  drawButton.disabled = allTaken;
+  drawLabel.textContent = allTaken ? "Six défis attribués" : "Tirer un défi";
+  resetDraws.hidden = attributed.size === 0;
+}
 
 function playChime(audio) {
   audio.currentTime = 0;
@@ -41,11 +81,14 @@ function openChallenge(index, drawn = false) {
   dialog.showModal();
   doorSpell.pause();
   playChime(cardChime);
+  attributed.add(index);
+  saveAttributed();
+  updateMarket();
 }
 
 function createArtwork(image, expanded = false) {
   const illustration = document.createElement("img");
-  illustration.src = `assets/${image}.webp`;
+  illustration.src = `assets/${image}.webp${artVersions[image] ? `?v=${artVersions[image]}` : ""}`;
   illustration.alt = "";
   if (expanded) illustration.id = "challenge-image";
   else illustration.loading = "lazy";
@@ -65,15 +108,26 @@ challenges.forEach(([image, title], index) => {
   button.className = "card";
   const label = document.createElement("span");
   label.textContent = title;
-  button.append(createArtwork(image), label);
+  const stamp = document.createElement("b");
+  stamp.className = "card-stamp";
+  stamp.textContent = "Attribué";
+  stamp.hidden = true;
+  button.append(createArtwork(image), label, stamp);
   button.addEventListener("click", () => openChallenge(index));
   cards.append(button);
 });
+updateMarket();
 
-get("draw").addEventListener("click", () => {
-  const choices = challenges.map((_, index) => index).filter(index => index !== previousDraw);
-  previousDraw = choices[Math.floor(Math.random() * choices.length)];
-  openChallenge(previousDraw, true);
+drawButton.addEventListener("click", () => {
+  const choices = challenges.map((_, index) => index).filter(index => !attributed.has(index));
+  if (!choices.length) return;
+  openChallenge(choices[Math.floor(Math.random() * choices.length)], true);
+});
+resetDraws.addEventListener("click", () => {
+  attributed.clear();
+  saveAttributed();
+  updateMarket();
+  drawButton.focus({ preventScroll: true });
 });
 get("show-mission").addEventListener("click", () => {
   get("mission").hidden = false;
@@ -101,6 +155,16 @@ get("fate-trigger").addEventListener("click", () => {
   thunder.play().catch(error => {
     if (error.name !== "AbortError") startFateScene();
   });
+});
+// Facilitator shortcut: T (tonnerre) casts the spell from the market,
+// so nobody has to find the hidden caption in front of the group.
+document.addEventListener("keydown", event => {
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key.toLowerCase() !== "t") return;
+  if (get("marche").hidden || document.querySelector("dialog[open]")) return;
+  if (event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  event.preventDefault();
+  get("fate-trigger").click();
 });
 fate.addEventListener("close", () => {
   if (fate.open) return;

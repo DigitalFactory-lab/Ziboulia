@@ -411,23 +411,23 @@ const skipLink = document.querySelector(".skip");
 
 const rulesRoom = get("atelier");
 let exitFade = null;
-// The skull lands out of frame just before the clip ends: the glass breaks
-// there and keeps ringing while the rules page appears.
-const glass = get("glass");
-const glassAt = 4.85;
-let glassArmed = false;
+// The skull lands out of frame just before the picture ends: the glass breaks
+// at 4.85 s. Its sound is part of the clip's own audio track, which runs on
+// to 6.6 s, so it keeps ringing over the rules page. Being started by the
+// click, it plays in every browser (a sound started later by script may be
+// blocked, notably by Safari).
+const pictureEnd = 5.0;   // last frame of the film
+const glassAt = 4.85;     // the glass breaks off screen
 
-function breakGlass() {
-  glassArmed = false;
-  glass.currentTime = 0;
-  glass.play().catch(() => {});
+function finishPicture() {
+  if (!rulesClip.hidden && !prologue.hidden && rulesClip.currentTime >= pictureEnd) location.hash = "atelier";
 }
 
 // Follow the clip frame by frame (timeupdate is too coarse for a 5-second film).
 function watchRulesClip() {
   if (rulesClip.hidden) return;
-  if (glassArmed && rulesClip.currentTime >= glassAt) breakGlass();
   dissolveIntoRules();
+  finishPicture();
   if (!rulesClip.ended && rulesClip.requestVideoFrameCallback) rulesClip.requestVideoFrameCallback(watchRulesClip);
 }
 
@@ -442,8 +442,8 @@ function closeRulesClip() {
   }
   rulesClip.hidden = true;
   skipClip.hidden = true;
-  rulesClip.pause();
-  glassArmed = false; // a glass already breaking keeps ringing on the rules page
+  // Once the glass has broken, let its sound ring on over the rules page.
+  if (rulesClip.currentTime < glassAt) rulesClip.pause();
   prologue.classList.remove("playing-rules");
   prologue.querySelector(".hero-inner").inert = false;
   motionControl.inert = false;
@@ -455,7 +455,7 @@ function finishRulesClip() {
 
 function dissolveIntoRules() {
   if (exitFade || rulesClip.hidden || prologue.hidden || reducedMotion.matches) return;
-  const remaining = rulesClip.duration - rulesClip.currentTime;
+  const remaining = pictureEnd - rulesClip.currentTime;
   if (!(remaining > 0 && remaining <= 0.45)) return; // let the throw be seen before the fade
   prologue.style.setProperty("--clip-height", prologue.offsetHeight + "px");
   prologue.classList.add("leaving-rules");
@@ -467,8 +467,8 @@ function dissolveIntoRules() {
 }
 
 rulesClip.addEventListener("timeupdate", () => {
-  if (glassArmed && !rulesClip.hidden && rulesClip.currentTime >= glassAt) breakGlass();
   dissolveIntoRules();
+  finishPicture();
 });
 rulesClip.addEventListener("ended", finishRulesClip);
 rulesClip.addEventListener("error", finishRulesClip);
@@ -488,8 +488,6 @@ function startRulesClip(event) {
   rulesClip.hidden = false;
   skipClip.hidden = false;
   skipClip.focus({ preventScroll: true });
-  glass.pause();
-  glassArmed = true;
   rulesClip.play().then(watchRulesClip).catch(error => {
     if (error.name !== "AbortError") finishRulesClip();
   });
@@ -501,7 +499,7 @@ document.querySelectorAll('.gamebar a[href="#atelier"], #welcome a[href="#atelie
 document.querySelector(".brand").addEventListener("click", () => {
   if (!rulesClip.hidden) {
     closeRulesClip();
-    glass.pause();
+    rulesClip.pause();
     applyMotionPreference();
   }
   if (!get("conte").hidden) {
